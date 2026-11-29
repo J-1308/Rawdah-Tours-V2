@@ -4,7 +4,7 @@
  * booking returns, the private pages and the API stay reachable. The header and footer show only this page.
  * Set ONE_PAGE to false to bring the full site back.
  */
-export const ONE_PAGE = true
+export const ONE_PAGE = false
 
 /** The one page. */
 export const ONE_PAGE_HOME = '/trips/ramadan-umrah-2027'
