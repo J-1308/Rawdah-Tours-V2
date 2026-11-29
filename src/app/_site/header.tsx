@@ -175,7 +175,7 @@ export function SiteHeader() {
             </ul>
             <div className="mt-9 grid grid-cols-1 gap-2.5">
               <Link href={mainCta.href} onClick={() => setOpen(false)} className="btn-ink flex h-[3.25rem] items-center justify-center gap-2 rounded-[0.95rem] text-[0.95rem] font-medium">
-                Register for Hajj 2027 <Chevron className="size-3 opacity-70" />
+                {mainCta.label} <Chevron className="size-3 opacity-70" />
               </Link>
               <a href={pageWa(pathname)} target="_blank" rel="noopener noreferrer" className="flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.95rem] border border-ink/15 bg-(--raise) text-[0.95rem] font-medium">
                 <WaGlyph className="size-5 text-wa" /> WhatsApp us
