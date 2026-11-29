@@ -154,9 +154,12 @@ export const hero = {
 };
 
 /** "Where would you like to start?" — one way in for each kind of traveller. */
+/** Where would you like to start? Ramadan 2027 first, shown with the poster's art, not a group photo (Jibril, 29 Nov
+ * 2026: "Ramadan as the first thing… it should be of the poster art… then Hajj"). The home page's Starts() shows the
+ * first as a wide card that leads to the Ramadan page, and the rest as small cards. */
 export const starts = [
+  { title: ramadanReveal ? "Ramadan 2027" : "Ramadan 1448", text: "The last ten nights in Makkah, then Eid in the blessed lands.", href: routes.nextUmrah, tag: ramadanReveal ? v("27 Feb – 13 Mar 2027", "confirmed") : v("Coming soon", "confirmed"), photo: { src: "/images/brand/ramadan-1448-art-cut.png", position: "object-contain" }, art: { src: "/images/brand/ramadan-1448-art-cut.png", width: 830, height: 622 } },
   { title: "Hajj 2027", text: "Register your interest now. Packages open on Nusuk.", href: routes.hajj, tag: v("Open now", "confirmed"), photo: { src: slot("hajj-arafah"), position: "object-[45%_40%]" } },
-  { title: "Group Umrah", text: ramadanReveal ? "Ramadan 2027: Makkah, then Madinah." : "Ramadan 1448, with GGC.", href: routes.nextUmrah, tag: ramadanReveal ? v("27 Feb – 13 Mar", "confirmed") : v("Coming soon", "confirmed"), photo: { src: "/images/group-photos/group-photos-04.jpg", position: "object-[50%_75%]" } },
   { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "draft"), photo: { src: slot("family-haram"), position: "object-[50%_50%]" } },
   { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "draft"), photo: { src: "/images/teaching/teaching-01.jpg", position: "object-[50%_30%]" } },
 ];
