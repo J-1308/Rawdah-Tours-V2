@@ -116,6 +116,14 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   framed photos (`.rise`, with the photo easing out of a slight zoom) rise into view, on phones too. Only elements
   still below the screen at load are hidden, so nothing in view blinks; add `data-reveal` to opt anything else in.
 - **Buttons:** a light sweep across `.btn-sand` on hover. Photos zoom very slightly on hover.
+- **Brown and gold, no green (29 Nov 2026, Jibril: "I want it to be all brown… different shades of brown… brown and
+  golden. So get rid of all green"):** every olive and green on the poster skin is now a brown of the same lightness
+  (hue about 25°, Rawdah's earlier cocoa family): the header and phone bar `#463428`-ish, the night `#2c231c`-ish,
+  the stone text a warm beige. Madinah's green accents (the gilt word, labels, the garden glyphs) are bronze and gold
+  (`#80613a`, `#8a6a3c`); the open-trip dots are gold; the WhatsApp buttons and icons are bronze on cream and gold on
+  the dark top, not WhatsApp green (`--color-wa`). Wherever this file still says "olive" or "green" for the poster skin,
+  read brown and bronze. Checked with a scan of every rendered colour on the Ramadan page, the thank-you page and the
+  legal pages at 390px and 1440px: no green left. Photos and the poster's Makkah artwork keep their own colours.
 - **One cream, one night (24 Nov 2026, Jibril: five off-whites "read grey and patchy, with visible seams"; ADR 0006
   addendum):** on the poster skin every day section, hero included, is one warm cream, `--cream: #f4efe4`
   (`--color-canvas`); cards and insets sit on it in white glass (`--glass-bg`), not in other creams; no washes or bands

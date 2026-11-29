@@ -11,7 +11,7 @@ export default function BookingConfirmedPage() {
       title="Payment received"
       status={
         <span className="inline-flex items-center gap-2.5 text-ink">
-          <span className="size-2 rounded-full bg-[#3a8f5c]" /> Deposit paid
+          <span className="size-2 rounded-full bg-[#b8924f]" /> Deposit paid
         </span>
       }
     >

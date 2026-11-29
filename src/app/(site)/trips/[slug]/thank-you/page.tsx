@@ -51,7 +51,7 @@ export default async function ThankYouPage({ params, searchParams }: { params: P
             Your request for {j.name} is with the Rawdah Tours team.{emailed ? " We’ve emailed you a copy, with how to pay your deposit." : ""}
           </p>
           {ref ? (
-            <div className="mx-auto mt-7 inline-grid justify-items-center rounded-[1.1rem] bg-[#545234] px-7 py-4 text-[#f1eee6]">
+            <div className="mx-auto mt-7 inline-grid justify-items-center rounded-[1.1rem] bg-[#564132] px-7 py-4 text-[#f1eee6]">
               <span className="text-[0.875rem] tracking-[0.14em] uppercase opacity-80">Your reference</span>
               <span className="ty-ref mt-1">{ref}</span>
             </div>
