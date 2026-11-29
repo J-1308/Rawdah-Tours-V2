@@ -117,9 +117,11 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   still below the screen at load are hidden, so nothing in view blinks; add `data-reveal` to opt anything else in.
 - **Buttons:** a light sweep across `.btn-sand` on hover. Photos zoom very slightly on hover.
 - **Brown and gold, no green (29 Nov 2026, Jibril: "I want it to be all brown… different shades of brown… brown and
-  golden. So get rid of all green"):** every olive and green on the poster skin is now a brown of the same lightness
-  (hue about 25°, Rawdah's earlier cocoa family): the header and phone bar `#463428`-ish, the night `#2c231c`-ish,
-  the stone text a warm beige. Madinah's green accents (the gilt word, labels, the garden glyphs) are bronze and gold
+  golden. So get rid of all green"):** every olive and green on the poster skin is now Rawdah's own espresso and gold,
+  the palette the site started with (same day, Jibril: the first conversion "made it lighter… keep it like dark brown,
+  the brown that we started with"): the header, phone bar, night and footer `#1b1410` (with `#241b16` and `#2d221c`
+  for insets), gold `#c6a978` and bronze `#d6bf96` on the dark, ink `#3a2b24`, bronze `#80613a` and gold `#bfa27a` on
+  the cream, and the gold buttons on the dark. Only the one cream (`#f4efe4`) stays from the poster skin. Madinah's green accents (the gilt word, labels, the garden glyphs) are bronze and gold
   (`#80613a`, `#8a6a3c`); the open-trip dots are gold; the WhatsApp buttons and icons are bronze on cream and gold on
   the dark top, not WhatsApp green (`--color-wa`). Wherever this file still says "olive" or "green" for the poster skin,
   read brown and bronze. Checked with a scan of every rendered colour on the Ramadan page, the thank-you page and the
