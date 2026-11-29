@@ -109,8 +109,35 @@ export function Starts() {
         </Link>
       </div>
       <article className="sfx group mt-7 sm:mt-9">
-        <Link href={first.href} className="sfx-art" aria-label="Ramadan Umrah 2027">
-          {first.art ? <Image src={first.art.src} alt="" width={first.art.width} height={first.art.height} sizes="(min-width: 1024px) 30vw, 90vw" /> : null}
+        {/* A small poster inside the dark card, the way the photos sit inside the cards below (Jibril, 29 Nov 2026: the art
+            on brown "is pretty bad… like the Ramadan page"): the poster's paper, its lettering, lamps and the artwork. */}
+        <Link href={first.href} className="sfx-poster" aria-label="Ramadan Umrah 2027">
+          <span aria-hidden className="sfx-lamps">
+            {[
+              { x: 6, len: 26 },
+              { x: 13, len: 150 },
+              { x: 87, len: 118 },
+              { x: 94, len: 40 },
+            ].map((l, i) => (
+              <span key={i} className="sfx-lamp" style={{ "--x": `${l.x}%`, "--len": `${l.len}px` } as CSSProperties}>
+                <span className="sfx-lamp-glow" />
+                <svg viewBox="0 0 38 72" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
+                  <circle cx="19" cy="3" r="2.6" />
+                  <path d="M11.5 17 Q19 4.5 26.5 17 Z" />
+                  <path d="M8.5 17 H29.5 L31.5 21.5 H6.5 Z" />
+                  <path d="M7.5 21.5 L10 50 H28 L30.5 21.5" />
+                  <path d="M14 27 Q19 20.5 24 27 V45 H14 Z" fill="#f3d68f" fillOpacity="0.55" stroke="none" />
+                  <path d="M10 50 H28 L24.5 57 H13.5 Z" />
+                  <path d="M19 57 V66" />
+                  <circle cx="19" cy="68.5" r="1.8" />
+                </svg>
+              </span>
+            ))}
+          </span>
+          <span className="poster-lockup sfx-lockup">
+            <PosterLockup year="1448" word="Ramadan" line="Last 10 nights" />
+          </span>
+          {first.art ? <Image src={first.art.src} alt="" width={first.art.width} height={first.art.height} sizes="(min-width: 1024px) 30vw, 90vw" className="sfx-art" /> : null}
         </Link>
         <div className="sfx-words">
           <span className="sfx-tag">
@@ -118,9 +145,10 @@ export function Starts() {
             {ram ? (ram.stateText ?? stateLabel[ram.state]) : "Booking open"}
             <span aria-hidden className="opacity-50">·</span> Our next trip
           </span>
-          <Link href={first.href} className="poster-lockup sfx-lockup">
-            <PosterLockup year="1448" word="Ramadan" line="Last 10 nights" />
-          </Link>
+          <h3 className="display sfx-title">
+            <Link href={first.href}>{ram?.name ?? "Ramadan Umrah 2027"}</Link>
+          </h3>
+          {ram?.tagline ? <p className="sfx-tagline">{ram.tagline}</p> : null}
           <dl className="sfx-facts">
             {facts.map((f) => (
               <div key={f.k} className="contents">
