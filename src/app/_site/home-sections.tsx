@@ -8,6 +8,7 @@ import { Actions, Emblem, gutter, Heading, Label, onInk, PartnerLogo, PhotoStack
 
 export { Tick } from "@/app/_site/shell";
 import { fitFrame, slot } from "@/app/_site/slots";
+import { PosterLockup } from "@/app/_site/poster-type";
 import { TripRow } from "@/app/_site/trip-row";
 import { allMembers, guestMembers, TeamLine, TeamList, teamMembers, type Member } from "@/app/_site/trip-parts";
 import { Chevron } from "@/app/_site/whatsapp";
@@ -55,7 +56,7 @@ export function Hero() {
             <Mark s={hero.text.status} />
           </p>
           <div className="hero-step" style={{ "--d": "800ms" } as CSSProperties}>
-            <Actions primary={{ label: "Register for Hajj 2027", href: hajjRegister }} waText={say.general} className="mt-7 sm:mt-9 lg:mt-7" />
+            <Actions primary={{ label: ramadanReveal ? "See Ramadan 2027" : "Register for Hajj 2027", href: ramadanReveal ? routes.nextUmrah : hajjRegister }} waText={say.general} className="mt-7 sm:mt-9 lg:mt-7" />
           </div>
           <ul style={{ "--d": "950ms" } as CSSProperties} className="hero-step mt-7 flex flex-wrap gap-x-7 gap-y-2 text-[0.875rem] text-ink/65 sm:mt-10 sm:gap-y-2.5 lg:mt-8">
             {hero.facts.map((f) => (
@@ -75,52 +76,74 @@ export function Hero() {
 }
 
 /* ------------------------------------------------------------------------ */
-/* Where would you like to start? A card with a photograph for each.         */
+/* Where would you like to start? Ramadan 2027 first, as a wide card with the */
+/* poster's art that leads to the Ramadan page; then small cards: a picture,  */
+/* then the words (Jibril, 29 Nov 2026).                                      */
 /* ------------------------------------------------------------------------ */
 
 export function Starts() {
+  const [first, ...rest] = starts;
+  const ram = journeys.find((j) => j.slug === "ramadan-umrah-2027");
+  const rooms = ram?.rooms?.value ?? [];
+  const withFlights = rooms.filter((r) => !/ground/i.test(r.type)).map((r) => r.price);
+  const ground = rooms.filter((r) => /ground/i.test(r.type)).map((r) => r.price);
+  const from = withFlights.length ? Math.min(...withFlights) : undefined;
+  const fromGround = ground.length ? Math.min(...ground) : undefined;
   return (
-    <section className={`pt-[clamp(2.25rem,6vw,5rem)] ${gutter}`}>
+    <section className={`pt-[clamp(2.25rem,6vw,5rem)] pb-[clamp(2.5rem,6vw,5rem)] ${gutter}`}>
       <Heading className="text-[clamp(2.2rem,3.6vw,3.4rem)]">Where would you like to start?</Heading>
-      {/* Phones: every way in at a glance, one row each, nothing hidden off the side. */}
-      <ul className="mt-6 grid gap-2.5 pb-8 sm:hidden">
-        {starts.map((s) => (
+      <Link href={first.href} className="start-feature group mt-7 sm:mt-9">
+        <span className="start-feature-art" aria-hidden>
+          {first.art ? <Image src={first.art.src} alt="" width={first.art.width} height={first.art.height} sizes="(min-width: 1024px) 34vw, 90vw" /> : null}
+        </span>
+        <span className="start-feature-words">
+          <span className="start-tag">
+            Our next trip <span aria-hidden>·</span> {first.tag.value}
+            <Mark s={first.tag.status} />
+          </span>
+          <span className="poster-lockup start-lockup">
+            <PosterLockup year="1448" word="Ramadan" line="Last 10 nights" />
+          </span>
+          <span className="start-facts">
+            <span>14 nights</span>
+            <span aria-hidden>·</span>
+            <span>Eid in the blessed lands</span>
+            <span aria-hidden>·</span>
+            <span>with GGC</span>
+          </span>
+          {from ? (
+            <span className="start-price">
+              <span>
+                <strong>{gbp(from)}</strong> with flights
+              </span>
+              {fromGround ? (
+                <span>
+                  <strong>{gbp(fromGround)}</strong> ground only
+                </span>
+              ) : null}
+            </span>
+          ) : null}
+          <span className="btn-gilt start-go">
+            See Ramadan 2027 <Chevron className="size-3 transition-transform group-hover:translate-x-0.5" />
+          </span>
+        </span>
+      </Link>
+      <ul className="start-list mt-4 sm:mt-6">
+        {rest.map((s) => (
           <li key={s.title}>
-            <Link href={s.href} className="glass group flex items-center gap-4 rounded-[1.4rem] p-2 pr-4 active:scale-[0.99]">
-              <span className="relative block aspect-[4/3] w-[5rem] shrink-0 overflow-hidden rounded-[1rem] bg-beige">
-                <Pic src={s.photo.src} alt="" sizes="5rem" className={`object-cover ${s.photo.position}`} />
+            <Link href={s.href} className="start-card group">
+              <span className="start-card-pic">
+                <Pic src={s.photo.src} alt="" sizes="(min-width: 640px) 30vw, 5.5rem" className={`object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04] ${s.photo.position}`} />
               </span>
-              <span className="min-w-0 flex-1 py-1">
-                <span className="block text-[0.875rem] font-medium tracking-[0.02em] text-bronze">{s.tag.value}</span>
-                <span className="display mt-0.5 block text-[1.45rem] leading-[1.1]">{s.title}</span>
-                <span className="mt-1 block text-[0.875rem] leading-[1.4] text-ink/65">{s.text}</span>
-              </span>
-              <Chevron className="size-3 shrink-0 text-ink/45 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-          </li>
-        ))}
-      </ul>
-      <ul className="no-scrollbar mt-8 hidden snap-x snap-mandatory gap-4 overflow-x-auto pb-8 sm:flex lg:mx-0! lg:grid lg:pb-[calc(var(--sheet)+2rem)] lg:grid-cols-4 lg:overflow-visible lg:px-0!" style={bleed}>
-        {starts.map((s) => (
-          <li key={s.title} className="w-[84%] shrink-0 snap-start sm:w-[46%] lg:w-auto">
-            <Link href={s.href} className="group block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-beige shadow-[var(--shadow-lift)] lg:aspect-[5/4]">
-                <Pic src={s.photo.src} alt="" sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 84vw" className={`object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04] ${s.photo.position}`} />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(42_31_26/0.85)_0%,rgb(42_31_26/0.25)_45%,transparent_70%)]" />
-                <span className="absolute top-3 left-3 rounded-[0.7rem] bg-black/60 px-3 py-1 text-[0.875rem] font-medium text-cream [&_.site-mark]:border-sand/60 [&_.site-mark]:text-sand">
+              <span className="start-card-words">
+                <span className="start-tag">
                   {s.tag.value}
                   <Mark s={s.tag.status} />
                 </span>
-                <div className="absolute inset-x-0 bottom-0 p-5 text-cream">
-                  <p className="display flex items-center justify-between gap-3 text-[1.95rem]">
-                    {s.title}
-                    <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 transition-colors group-hover:bg-white/30">
-                      <Chevron className="size-3" />
-                    </span>
-                  </p>
-                  <p className="mt-1 text-[0.88rem] leading-[1.5] text-cream/80">{s.text}</p>
-                </div>
-              </div>
+                <span className="display start-card-title">{s.title}</span>
+                <span className="start-card-text">{s.text}</span>
+              </span>
+              <Chevron className="start-card-go size-3 shrink-0 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </li>
         ))}

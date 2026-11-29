@@ -2075,3 +2075,46 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
   :root[data-skin="1448"] .skin-1448 .trip-jump.garden-path { display: none; }
   :root[data-skin="1448"] .skin-1448 .trip-anchor { scroll-margin-top: 6.75rem; }
 }
+
+/* --- Home: where would you like to start? (Starts, home-sections.tsx, 29 Nov 2026) --------------------------------------
+   Ramadan 2027 first, as a wide card: the poster's art at its own shape, the poster lettering, the facts, the prices and
+   one gold button, leading to the Ramadan page. Then small cards: a picture, then the words. Phones: the wide card
+   stacked, then one row per card. */
+.start-feature { display: grid; overflow: hidden; border-radius: 1.75rem; background: linear-gradient(180deg, #fbf7ef 0%, #f1e9dc 100%); box-shadow: var(--shadow-lift), 0 0 0 1px rgb(58 43 36 / 0.08); color: var(--color-ink); transition: transform 0.4s var(--ease-out), box-shadow 0.4s var(--ease-out); }
+.start-feature:hover { transform: translateY(-2px); box-shadow: var(--shadow-soft), 0 0 0 1px rgb(58 43 36 / 0.1); }
+.start-feature-art { display: grid; place-items: end center; padding: 1.25rem 1.25rem 0; background: radial-gradient(70% 70% at 50% 35%, rgb(255 255 255 / 0.8) 0%, transparent 70%); }
+.start-feature-art img { display: block; width: min(100%, 26rem); height: auto; }
+.start-feature-words { display: grid; justify-items: start; gap: 0.2rem; padding: 1.4rem 1.4rem 1.6rem; }
+.start-tag { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; color: var(--color-bronze); }
+.start-lockup { margin-top: 0.5rem; text-align: left; color: #3a2b24; }
+.start-lockup .poster-kicker { font-size: 1.1rem; color: #76604f; }
+.start-lockup .poster-word { font-size: clamp(2.6rem, 11vw, 3.4rem); }
+.start-lockup .poster-line { font-size: clamp(0.85rem, 3.6vw, 1rem); margin-right: 0; letter-spacing: 0.34em; }
+.start-facts { margin-top: 0.6rem; display: flex; flex-wrap: wrap; gap: 0.2rem 0.5rem; font-size: 0.9rem; color: rgb(58 43 36 / 0.7); }
+.start-price { margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.25rem; font-size: 0.92rem; color: rgb(58 43 36 / 0.7); }
+.start-price strong { margin-right: 0.3rem; font-size: 1.45rem; font-weight: 600; letter-spacing: -0.01em; color: #8a6a3c; }
+.start-go { margin-top: 1.1rem; display: inline-flex; align-items: center; gap: 0.5rem; min-height: 3.1rem; padding-inline: 1.6rem; border-radius: 0.95rem; font-size: 0.98rem; font-weight: 500; }
+.start-list { display: grid; gap: 0.6rem; }
+.start-card { display: flex; align-items: center; gap: 1rem; padding: 0.5rem 1rem 0.5rem 0.5rem; border-radius: 1.4rem; background: rgb(255 255 255 / 0.55); box-shadow: 0 0 0 1px rgb(58 43 36 / 0.08); color: var(--color-ink); transition: background 0.3s var(--ease-out), transform 0.3s var(--ease-out); }
+.start-card:hover { background: rgb(255 255 255 / 0.8); }
+.start-card-pic { position: relative; display: block; flex: none; width: 5.5rem; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 1rem; background: var(--color-beige); }
+.start-card-words { display: grid; min-width: 0; flex: 1; gap: 0.1rem; padding-block: 0.25rem; }
+.start-card-title { font-size: 1.45rem; line-height: 1.1; }
+.start-card-text { font-size: 0.88rem; line-height: 1.4; color: rgb(58 43 36 / 0.65); }
+.start-card-go { color: rgb(58 43 36 / 0.45); }
+@media (min-width: 640px) {
+  .start-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .start-card { flex-direction: column; align-items: stretch; gap: 0; padding: 0.6rem; }
+  .start-card-pic { width: 100%; border-radius: 1.1rem; }
+  .start-card-words { padding: 0.9rem 0.5rem 0.4rem; }
+  .start-card-go { display: none; }
+}
+@media (min-width: 1024px) {
+  .start-feature { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; }
+  .start-feature-art { padding: 2rem 2rem 0; align-self: end; }
+  .start-feature-art img { width: min(100%, 30rem); }
+  .start-feature-words { padding: 2.5rem clamp(2rem, 4vw, 3.5rem); }
+  .start-lockup .poster-word { font-size: clamp(3.2rem, 4.6vw, 4.4rem); }
+  .start-lockup .poster-line { font-size: clamp(0.95rem, 1.2vw, 1.15rem); }
+  .start-price strong { font-size: 1.7rem; }
+}
