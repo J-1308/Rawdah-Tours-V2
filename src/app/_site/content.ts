@@ -110,6 +110,7 @@ export const tripLinks = [
 ];
 
 export const nav = [
+  { label: "Home", href: "/" },
   { label: "Hajj 2027", href: routes.hajj },
   { label: "Umrah trips", href: routes.trips, children: tripLinks.slice(1) },
   { label: "Private & family", href: routes.private },

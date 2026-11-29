@@ -22,6 +22,7 @@ const SECTIONS = [
 ];
 
 const PAGES = [
+  { href: "/", label: "Home" },
   { href: ONE_PAGE_HOME, label: "Ramadan 2027" },
   { href: routes.private, label: "Private & family" },
   { href: routes.groups, label: "Groups" },
@@ -70,7 +71,7 @@ export function HeaderLinks({ className = "" }: { className?: string }) {
   }, [onPage]);
 
   // Full site: the page you're on.
-  const current = ONE_PAGE ? here : PAGES.findIndex((p) => pathname === p.href || pathname.startsWith(`${p.href}/`));
+  const current = ONE_PAGE ? here : PAGES.findIndex((p) => pathname === p.href || (p.href !== "/" && pathname.startsWith(`${p.href}/`)));
 
   // The gold line glides to the lit link.
   useEffect(() => {
