@@ -1801,6 +1801,10 @@ html.motion .fb-item.rv.in .fb-text { opacity: 1; transform: none; }
 .skin-1448 .label .mark-mask { color: #bfa27a; }
 .skin-1448 .night .label { color: #d6bf96; }
 .skin-1448 .night .label .mark-mask { color: #b7a58f; }
+/* Labels over the dark page tops (Private, Groups, Hajj, About heroes): gold, not the cream sections' bronze, which
+   disappears on espresso (29 Nov 2026, Jibril: "i can bare see the text above the main title"). */
+.skin-1448 .top-zone .label, .skin-1448 .top-zone .jr-sub { color: #e2c98f; }
+.skin-1448 .top-zone .label .mark-mask { color: #d8bb72; }
 .skin-1448 .grid-price { background-image: linear-gradient(180deg, #9a7b36 0%, #6f5424 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; }
 .skin-1448 .hl-star { color: #76604f; }
 .skin-1448 .hl-num b { color: #f8f3eb; }
@@ -1835,7 +1839,7 @@ html.motion .fb-item.rv.in .fb-text { opacity: 1; transform: none; }
    behind), a bright top edge, a fainter side edge and a soft shadow, like Apple's glass. Safari has no refraction on
    the web, so this is the frosted version everywhere. The gold Book button stays solid: it's the one to press. */
 :root[data-skin="1448"] header.top-zone {
-  background: linear-gradient(180deg, rgb(75 57 47 / 0.86) 0%, rgb(58 43 36 / 0.8) 100%);
+  background: linear-gradient(180deg, rgb(36 27 22 / 0.9) 0%, rgb(27 20 16 / 0.86) 100%);
   -webkit-backdrop-filter: blur(22px) saturate(170%); backdrop-filter: blur(22px) saturate(170%);
   border-bottom: 1px solid rgb(255 255 240 / 0.12);
   box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.04), 0 12px 32px -24px rgb(0 0 0 / 0.55);
