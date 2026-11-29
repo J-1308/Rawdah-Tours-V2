@@ -2086,6 +2086,7 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
 .start-feature-art img { display: block; width: min(100%, 26rem); height: auto; }
 .start-feature-words { display: grid; justify-items: start; gap: 0.2rem; padding: 1.4rem 1.4rem 1.6rem; }
 .start-tag { font-size: 0.82rem; font-weight: 500; letter-spacing: 0.04em; color: var(--color-bronze); }
+.start-feature .start-tag { color: #8a6a3c; }
 .start-lockup { margin-top: 0.5rem; text-align: left; color: #3a2b24; }
 .start-lockup .poster-kicker { font-size: 1.1rem; color: #76604f; }
 .start-lockup .poster-word { font-size: clamp(2.6rem, 11vw, 3.4rem); }
@@ -2102,6 +2103,12 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
 .start-card-title { font-size: 1.45rem; line-height: 1.1; }
 .start-card-text { font-size: 0.88rem; line-height: 1.4; color: rgb(58 43 36 / 0.65); }
 .start-card-go { color: rgb(58 43 36 / 0.45); }
+/* On the dark top of the home page the small cards are dark glass with light words. */
+.top-zone .start-card { background: rgb(255 248 238 / 0.06); box-shadow: 0 0 0 1px rgb(255 248 238 / 0.12); color: #f3e9da; }
+.top-zone .start-card:hover { background: rgb(255 248 238 / 0.1); }
+.top-zone .start-card .start-tag { color: #d4b072; }
+.top-zone .start-card-text { color: rgb(243 233 218 / 0.7); }
+.top-zone .start-card-go { color: rgb(243 233 218 / 0.5); }
 @media (min-width: 640px) {
   .start-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
   .start-card { flex-direction: column; align-items: stretch; gap: 0; padding: 0.6rem; }
