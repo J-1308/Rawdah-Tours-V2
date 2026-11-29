@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { anchors, brand, hajjRegister, nav, ramadanReveal, routes, tripLinks } from "@/app/_site/content";
 
@@ -145,8 +146,10 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {open ? (
-        <div className="wash-hero fixed inset-0 z-[70] overflow-y-auto pb-16 text-ink lg:hidden">
+      {/* The sheet renders on <body>: the header's frosted glass (backdrop-filter) would otherwise trap a fixed child
+          inside the header's own box, and the menu never showed (29 Nov 2026). It keeps the top's colours via top-zone. */}
+      {open && typeof document !== "undefined" ? createPortal(
+        <div className="top-zone wash-hero menu-sheet fixed inset-0 z-[100] overflow-y-auto bg-canvas pb-16 text-ink lg:hidden">
           <Emblem className="pointer-events-none absolute right-[-18%] bottom-[-4%] h-[70%] watermark" />
           <div className={`relative grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center ${pad}`}>
             <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="-ml-2 grid size-11 place-items-center rounded-full">
@@ -161,7 +164,7 @@ export function SiteHeader() {
           </div>
           <div className={`relative pt-4 ${pad}`}>
             <ul>
-              {[tripLinks[0], tripLinks[1], ...nav.slice(2), tripLinks[2], tripLinks[3]].map((item) => (
+              {[nav[0], tripLinks[1], tripLinks[0], ...nav.slice(3), tripLinks[2]].map((item) => (
                 <li key={item.href} className="border-b border-ink/8">
                   <Link href={item.href} onClick={() => setOpen(false)} className="group flex items-center justify-between gap-4 py-3.5">
                     <span>
@@ -187,7 +190,7 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
-      ) : null}
+      , document.body) : null}
     </header>
   );
 }
