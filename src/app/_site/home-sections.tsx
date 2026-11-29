@@ -30,43 +30,47 @@ function Dot() {
 export function Hero() {
   const photo = hero.photo;
   return (
-    <section className="hero-x wash-hero relative isolate overflow-hidden">
-      {/* Words first, centred, with room to breathe; then the photograph whole, at its own shape, framed: no fade. */}
-      <div className={`hero-x-words ${gutter}`}>
-        <Label className="hero-step justify-center">{hero.label}</Label>
-        <Heading as="h1" className="hero-x-title mx-auto mt-5 text-ink">
-          {/* Word by word on arrival (globals.css, "motion"). */}
-          {hero.headline.split(" ").map((w, i) => (
-            <Fragment key={i}>
-              <span className="hero-word" style={{ "--w": i } as CSSProperties}>
-                {w}
-              </span>{" "}
-            </Fragment>
-          ))}
-        </Heading>
-        <p className="hero-step mx-auto mt-6 max-w-[36rem] text-[1.05rem] leading-[1.7] text-ink/72 sm:text-[1.12rem]" style={{ "--d": "650ms" } as CSSProperties}>
-          {hero.text.value}
-          <Mark s={hero.text.status} />
-        </p>
-        <div className="hero-step" style={{ "--d": "800ms" } as CSSProperties}>
-          <Actions primary={{ label: ramadanReveal ? "See Ramadan 2027" : "Register for Hajj 2027", href: ramadanReveal ? routes.nextUmrah : hajjRegister }} waText={say.general} className="mt-8 justify-center sm:mt-9" />
-        </div>
-        <ul style={{ "--d": "950ms" } as CSSProperties} className="hero-step mt-7 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[0.875rem] text-ink/65 sm:mt-9">
-          {hero.facts.map((f) => (
-            <li key={f.value} className="flex items-start gap-2.5">
-              <Dot />
-              <span>
-                {f.value}
-                <Mark s={f.status} />
-              </span>
-            </li>
-          ))}
-        </ul>
+    <section className="hero-y wash-hero relative isolate overflow-hidden">
+      {/* The original hero, done better (Jibril, 29 Nov 2026: "more similar to what it was, just a better version"): the
+          photograph across the full width, sharp, with the words set into its lower part. No straight-line fade: an eased
+          espresso wash, so the photo stays rich and melts into the brown instead of turning grey. */}
+      <div className="hero-y-photo settle">
+        <Image src={photo.src} alt={photo.alt} fill priority quality={88} sizes="100vw" className="object-cover object-[50%_70%] lg:object-[50%_88%]" />
       </div>
-      <div className={`hero-x-stage ${gutter}`}>
-        <figure className="hero-x-photo">
-          <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} priority quality={85} sizes="(min-width: 1360px) 1240px, 94vw" />
-        </figure>
+      <div className={`hero-y-words relative grid grid-cols-1 lg:grid-cols-12 lg:items-end lg:gap-x-12 ${gutter}`}>
+        <div className="lg:col-span-7 lg:pb-[clamp(4rem,5.5vw,6rem)]">
+          <Label className="hero-step">{hero.label}</Label>
+          <Heading as="h1" className="hero-y-title mt-4 text-[clamp(2.9rem,5.1vw,5.4rem)] text-ink sm:mt-5">
+            {/* Word by word on arrival (globals.css, "motion"). */}
+            {hero.headline.split(" ").map((w, i) => (
+              <Fragment key={i}>
+                <span className="hero-word" style={{ "--w": i } as CSSProperties}>
+                  {w}
+                </span>{" "}
+              </Fragment>
+            ))}
+          </Heading>
+        </div>
+        <div className="pb-[clamp(3.5rem,9vw,7rem)] lg:col-span-5 lg:pb-[clamp(4.5rem,6vw,6.5rem)]">
+          <p className="hero-step mt-5 max-w-[33rem] text-[1.02rem] leading-[1.7] text-ink/78 sm:mt-6 sm:text-[1.04rem] sm:leading-[1.75] lg:mt-0" style={{ "--d": "650ms" } as CSSProperties}>
+            {hero.text.value}
+            <Mark s={hero.text.status} />
+          </p>
+          <div className="hero-step" style={{ "--d": "800ms" } as CSSProperties}>
+            <Actions primary={{ label: ramadanReveal ? "See Ramadan 2027" : "Register for Hajj 2027", href: ramadanReveal ? routes.nextUmrah : hajjRegister }} waText={say.general} className="mt-7 sm:mt-9 lg:mt-7" />
+          </div>
+          <ul style={{ "--d": "950ms" } as CSSProperties} className="hero-step mt-7 flex flex-wrap gap-x-7 gap-y-2 text-[0.875rem] text-ink/70 sm:mt-10 sm:gap-y-2.5 lg:mt-8">
+            {hero.facts.map((f) => (
+              <li key={f.value} className="flex items-start gap-2.5">
+                <Dot />
+                <span>
+                  {f.value}
+                  <Mark s={f.status} />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

@@ -2138,47 +2138,56 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
 .skin-1448 .display:not(.poster-title) { font-weight: 500; letter-spacing: -0.022em; }
 /* The sheen: a quiet vertical gradient in the letters. Set on the words themselves where they animate (a clipped
    gradient does not reach children that move on their own layer). */
-.skin-1448 h2.display:not(.poster-title), .skin-1448 .hero-x-title .hero-word {
+.skin-1448 h2.display:not(.poster-title) {
   background-image: linear-gradient(180deg, #3a2b24 0%, #5e4636 100%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 /* Inner page titles (plain text) get the same sheen; the home title's moving words have their own rule. */
-.skin-1448 .top-zone h1.display:not(.poster-title):not(.hero-x-title):not(:has(span)) {
+.skin-1448 .top-zone h1.display:not(.poster-title):not(:has(span)) {
   background-image: linear-gradient(180deg, #fbf3e4 0%, #ead8b6 58%, #cfb07a 118%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .skin-1448 .top-zone h2.display:not(.poster-title), .skin-1448 .night h2.display:not(.poster-title),
-.skin-1448 h2.display.text-cream, .skin-1448 .top-zone .hero-x-title .hero-word {
+.skin-1448 h2.display.text-cream {
   background-image: linear-gradient(180deg, #fbf3e4 0%, #ead8b6 58%, #cfb07a 118%);
 }
 /* Opaque on purpose: a see-through colour would let the title's clipped gradient show through it. */
 .title-soft { display: inline; -webkit-text-fill-color: #a3917f; color: #a3917f; }
 .top-zone .title-soft, .night .title-soft { -webkit-text-fill-color: #7f705f; color: #7f705f; }
 
-/* The hero: words, then the photograph. */
-.hero-x-words { text-align: center; padding-top: clamp(2.25rem, 6vw, 4.25rem); }
-.hero-x-title { max-width: 14.5em; font-size: clamp(2.8rem, 5.9vw, 5.9rem); line-height: 1; }
-.hero-x-stage { position: relative; padding-top: clamp(2.25rem, 4.5vw, 3.75rem); padding-bottom: clamp(2.75rem, 7vw, 6rem); }
-/* A warm light behind the frame, so the photo sits in the room rather than on it. */
-.hero-x-stage::before {
-  content: ""; position: absolute; inset: 18% 4% 6%; z-index: -1; border-radius: 50%;
-  background: radial-gradient(closest-side, rgb(198 169 120 / 0.22), transparent); filter: blur(30px);
+/* The hero: the photograph full width, sharp, the words set into its lower part (29 Nov 2026, second take). */
+.hero-y-photo { position: relative; width: 100%; height: min(112vw, 34rem); }
+@media (min-width: 40rem) { .hero-y-photo { height: min(78vw, 40rem); } }
+@media (min-width: 64rem) { .hero-y-photo { height: min(84svh, 50vw); min-height: 36rem; } }
+/* The wash: many stops on an ease-out curve, so there is no edge and no grey middle; a little shade under the header;
+   on desktop a soft pool of dark behind the headline on the left. */
+.hero-y-photo::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgb(27 20 16 / 0.42) 0%, rgb(27 20 16 / 0) 16%),
+    linear-gradient(to top,
+      #1b1410 0%, rgb(27 20 16 / 0.97) 9%, rgb(27 20 16 / 0.9) 17%, rgb(27 20 16 / 0.78) 25%, rgb(27 20 16 / 0.62) 33%,
+      rgb(27 20 16 / 0.45) 41%, rgb(27 20 16 / 0.29) 49%, rgb(27 20 16 / 0.16) 57%, rgb(27 20 16 / 0.07) 65%, rgb(27 20 16 / 0) 74%);
 }
-.hero-x-photo {
-  position: relative; max-width: 77.5rem; margin: 0 auto; overflow: hidden;
-  border-radius: clamp(1.1rem, 2.2vw, 1.9rem);
-  box-shadow: 0 0 0 1px rgb(214 191 150 / 0.2), 0 60px 120px -50px rgb(0 0 0 / 0.9), 0 28px 56px -30px rgb(0 0 0 / 0.65);
-}
-.hero-x-photo img { display: block; width: 100%; height: auto; }
-/* A hairline of light on the top edge of the frame. */
-.hero-x-photo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18); }
-/* As it scrolls in, the photo settles from slightly smaller to full size. */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .hero-x-photo { animation: hero-x-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+@media (min-width: 64rem) {
+  .hero-y-photo::after {
+    background:
+      linear-gradient(to bottom, rgb(27 20 16 / 0.42) 0%, rgb(27 20 16 / 0) 16%),
+      radial-gradient(55% 60% at 15% 95%, rgb(27 20 16 / 0.6) 0%, rgb(27 20 16 / 0) 70%),
+      radial-gradient(45% 55% at 88% 95%, rgb(27 20 16 / 0.5) 0%, rgb(27 20 16 / 0) 70%),
+      linear-gradient(to top,
+        #1b1410 0%, rgb(27 20 16 / 0.97) 12%, rgb(27 20 16 / 0.9) 21%, rgb(27 20 16 / 0.77) 29%, rgb(27 20 16 / 0.58) 37%,
+        rgb(27 20 16 / 0.38) 45%, rgb(27 20 16 / 0.2) 53%, rgb(27 20 16 / 0.08) 61%, rgb(27 20 16 / 0) 70%);
   }
 }
-@keyframes hero-x-settle { from { transform: scale(0.9); } to { transform: none; } }
+/* The words rise into the photo's lower part. */
+.hero-y-words { margin-top: clamp(-9rem, -26vw, -6rem); }
+@media (min-width: 64rem) { .hero-y-words { margin-top: clamp(-17rem, -16vw, -12rem); } }
+.hero-y-title { filter: drop-shadow(0 2px 22px rgb(0 0 0 / 0.38)); }
+.skin-1448 .top-zone .hero-y-title .hero-word {
+  background-image: linear-gradient(180deg, #fbf3e4 0%, #ead8b6 58%, #cfb07a 118%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
 
 /* The Ramadan card: lit from within, a gold edge, and a real shadow on the espresso. */
 .skin-1448 .start-feature {

@@ -239,10 +239,12 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   Cut after the Opus review (18 Nov 2026): the price count-up (it showed wrong prices mid-count) and the star drift. Rawdah's own: none of it from The Umrah Experience (ADR 0001).
 
 - **Premium pass (29 Nov 2026, Jibril: the titles and the top "look flat"; the hero looked "like a power point", its photo
-  "very bad quality"; he likes the restraint of Apple's site).** The home hero is now words first, centred (label, a
-  two-line title, the line, the buttons, the facts), then the photograph whole at its own shape in a framed card with
-  a warm light behind it, settling from 90% to full size as it scrolls in (`.hero-x`, scroll-driven, off with reduced
-  motion). No fade, no crop. The photo is `group-photos-03` (3000px, night, ihram), not the over-sharpened lobby shot.
+  "very bad quality"; he likes the restraint of Apple's site).** The home hero keeps its original layout (Jibril, same
+  evening: "more similar to what it was, just a better version"): the photograph full width, the words set into its
+  lower part. Now the photo is `group-photos-03` (3000px, night, ihram), not the over-sharpened lobby shot, and the
+  straight-line mask that turned grey is replaced by an eased espresso wash (`.hero-y-photo::after`, ten stops, plus
+  soft pools behind the words on desktop), so the photo stays rich and melts into the brown. The group sits high
+  enough that the words land on dark. (A centred, framed product-page hero was tried and dropped.)
   Titles: weight 500, tracking −0.022em, a quiet vertical sheen in the letters (espresso on cream, cream to champagne
   on the dark), and an optional softer second half written `~like this~` in the copy (`.title-soft`, solid colour so
   the sheen can't show through). The Ramadan start card is lit from within with a gold edge and a real shadow on the
