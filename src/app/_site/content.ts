@@ -164,8 +164,8 @@ export const hero = {
 export const starts = [
   { title: ramadanReveal ? "Ramadan 2027" : "Ramadan 1448", text: "The last ten nights in Makkah, then Eid in the blessed lands.", href: routes.nextUmrah, tag: ramadanReveal ? v("27 Feb – 13 Mar 2027", "confirmed") : v("Coming soon", "confirmed"), photo: { src: "/images/brand/ramadan-1448-art-cut.png", position: "object-contain" }, art: { src: "/images/brand/ramadan-1448-art-cut.png", width: 830, height: 622 } },
   { title: "Hajj 2027", text: "Register your interest now. Packages open on Nusuk.", href: routes.hajj, tag: v("Open now", "confirmed"), photo: { src: slot("hajj-arafah"), position: "object-[45%_40%]" } },
-  { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "draft"), photo: { src: slot("family-madinah"), position: "object-[50%_45%]" } }, // not the Ka‘bah (Jibril, 29 Nov 2026) until Rawdah sends a family photo
-  { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "draft"), photo: { src: "/images/teaching/teaching-01.jpg", position: "object-[50%_30%]" } },
+  { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "confirmed"), photo: { src: slot("family-madinah"), position: "object-[50%_45%]" } }, // not the Ka‘bah (Jibril, 29 Nov 2026) until Rawdah sends a family photo
+  { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "confirmed"), photo: { src: "/images/teaching/teaching-01.jpg", position: "object-[50%_30%]" } },
 ];
 
 /** The Hajj band: the headline, and the five steps from registering to Hajj. (The talbiyah was removed, Jibril, 1 Nov 2026.) */
@@ -429,7 +429,7 @@ export const paying = {
     { when: "On booking", what: "A deposit", note: "Non-refundable, by bank transfer.", status: "confirmed" as Status },
     { when: "Then", what: "Set payments", note: "On dates we give you when you book.", status: "confirmed" as Status },
     { when: "Before you fly", what: "Paid in full", note: "Everything settled before departure.", status: "confirmed" as Status },
-    { when: "Departure", what: "Fly together", note: "The Rawdah Tours team meets the group.", status: "draft" as Status },
+    { when: "Departure", what: "Fly together", note: "The Rawdah Tours team meets the group.", status: "confirmed" as Status }, // Jibril, 29 Nov 2026
   ],
   sharing: v("Travelling alone? You share a room with travellers of the same gender.", "confirmed"),
 };
@@ -1410,7 +1410,7 @@ export const privatePage = {
   points: [
     { title: "Any week you choose", text: "Any week of the year, school holidays included.", status: "confirmed" as Status },
     { title: "Hotels to suit you", text: "Any of the five-star hotels by the Haramain in Makkah and Madinah, or affordable, economical hotels.", status: "confirmed" as Status },
-    { title: "Your order, your pace", text: "Madinah or Makkah first, as many nights in each as you like.", status: "proposed" as Status },
+    { title: "Your order, your pace", text: "Madinah or Makkah first, as many nights in each as you like.", status: "confirmed" as Status }, // Jibril, 29 Nov 2026
     { title: "Visa and transport", text: "We process your visa and arrange your transport on the ground.", status: "confirmed" as Status },
   ],
   /** Not the Ka‘bah (Jibril, 29 Nov 2026: "not of the kaaba like rn"): the umbrellas of Masjid an-Nabawi until Rawdah

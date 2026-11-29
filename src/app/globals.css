@@ -2208,3 +2208,60 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
   background: linear-gradient(180deg, rgb(255 248 238 / 0.08) 0%, rgb(255 248 238 / 0.03) 100%);
   box-shadow: inset 0 1px 0 rgb(255 248 238 / 0.12), 0 0 0 1px rgb(255 248 238 / 0.1), 0 30px 60px -36px rgb(0 0 0 / 0.8);
 }
+
+/* --- One section for starting and trips (29 Nov 2026) -------------------------------------------------------------
+   Ramadan as the main card in the same dark glass as the three below (Jibril: the cream card "doesn't look the same as
+   the ones below"), with the trip's facts and a price panel. Art on a warm pool of light; poster lettering in cream. */
+.sfx {
+  display: grid; overflow: hidden; border-radius: 1.75rem; color: #f3e9da;
+  background:
+    radial-gradient(60% 90% at 18% 70%, rgb(214 191 150 / 0.16) 0%, rgb(214 191 150 / 0) 65%),
+    linear-gradient(180deg, rgb(255 248 238 / 0.075) 0%, rgb(255 248 238 / 0.03) 100%);
+  box-shadow: inset 0 1px 0 rgb(255 248 238 / 0.14), 0 0 0 1px rgb(214 191 150 / 0.22), 0 40px 80px -44px rgb(0 0 0 / 0.85);
+}
+.sfx-art { display: grid; place-items: end center; padding: 1.5rem 1.5rem 0; }
+.sfx-art img {
+  display: block; width: min(100%, 24rem); height: auto; transition: transform 0.9s var(--ease-out); transform-origin: 50% 100%;
+  /* The art was cut for cream: its soft lower edge would show as a pale band on the dark, so it melts away here. */
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 97%), linear-gradient(to right, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-image: linear-gradient(to bottom, #000 62%, transparent 97%), linear-gradient(to right, transparent 0%, #000 14%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+}
+.sfx:hover .sfx-art img { transform: scale(1.025); }
+.sfx-words { display: grid; justify-items: start; align-content: center; gap: 0.2rem; padding: 1.4rem 1.4rem 0.5rem; }
+.sfx-tag { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.02em; color: #e2c98f; }
+.sfx-lockup { margin-top: 0.6rem; text-align: left; color: #f3e9da; }
+.sfx-lockup .poster-kicker { font-size: 1.05rem; color: rgb(243 233 218 / 0.7); }
+.sfx-lockup .poster-word { font-size: clamp(2.5rem, 11vw, 3.3rem); color: #f6ecdb; }
+.sfx-lockup .poster-line { font-size: clamp(0.82rem, 3.5vw, 0.95rem); margin-right: 0; letter-spacing: 0.34em; color: #e2c98f; }
+.sfx-facts { margin-top: 1rem; display: grid; grid-template-columns: 5.25rem 1fr; gap: 0.45rem 0.9rem; font-size: 0.9rem; }
+.sfx-facts dt { color: rgb(243 233 218 / 0.55); }
+.sfx-facts dd { color: rgb(243 233 218 / 0.9); }
+.sfx-price {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; margin: 0.9rem; padding: 1.25rem;
+  border-radius: 1.35rem; background: rgb(0 0 0 / 0.22); box-shadow: inset 0 0 0 1px rgb(255 248 238 / 0.08);
+}
+.sfx-from { font-size: 0.85rem; color: rgb(243 233 218 / 0.6); }
+.sfx-amounts { margin-top: 0.15rem; display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; font-size: 0.88rem; color: rgb(243 233 218 / 0.7); }
+.sfx-amounts strong {
+  margin-right: 0.3rem; font-family: var(--font-display); font-size: 2.3rem; line-height: 1.05; font-weight: 500; letter-spacing: -0.01em;
+  background-image: linear-gradient(180deg, #f3e2bf 0%, #cfae72 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sfx-amounts span + span strong { font-size: 1.6rem; }
+.sfx-deposit { margin-top: 0.5rem; font-size: 0.86rem; color: rgb(243 233 218 / 0.66); }
+.sfx-actions { display: grid; justify-items: center; gap: 0.8rem; }
+.sfx-actions .btn-gilt { width: 100%; }
+.sfx-more { font-size: 0.9rem; font-weight: 500; color: rgb(243 233 218 / 0.8); text-decoration: underline; text-decoration-color: rgb(243 233 218 / 0.3); text-underline-offset: 0.3em; white-space: nowrap; }
+.sfx-more:hover { color: #fff; text-decoration-color: currentColor; }
+@media (min-width: 64rem) {
+  .sfx { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr) 19.5rem; align-items: stretch; }
+  .sfx-art { padding: 2rem 1rem 0 2rem; }
+  .sfx-words { padding: 2rem 0.5rem 2rem 0; }
+  .sfx-price { margin: 1rem; padding: 1.5rem; }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .sfx { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sfx-price { grid-column: 1 / -1; }
+}
+/* The three below share the card's gold edge, so the four read as one set. */
+.skin-1448 .top-zone .start-card { box-shadow: inset 0 1px 0 rgb(255 248 238 / 0.12), 0 0 0 1px rgb(214 191 150 / 0.18), 0 30px 60px -36px rgb(0 0 0 / 0.8); }

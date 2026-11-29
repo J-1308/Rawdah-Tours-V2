@@ -276,36 +276,20 @@ export function WhereYouStay({ j }: { j: Journey }) {
         <Heading as="h3" className="text-[clamp(1.9rem,3vw,2.7rem)]">
           Getting there and between the cities
         </Heading>
-        <div className="mt-7 grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-4">
-          <div className="grid gap-3 lg:col-span-4 lg:gap-4">
-            {journeyStay.travel.map((t) => {
-              const flights = t.title === "Flights" && j.flights;
-              return (
-                <div key={t.title} className="glass rounded-[1.5rem] p-5 sm:p-6">
-                  <p className="font-editorial text-[1.15rem] text-bronze italic">{t.title}</p>
-                  <p className="mt-1.5 text-[0.98rem] leading-[1.6]">
-                    {flights ? `${j.flights?.value?.replace(/\.$/, "")}, return.` : t.text}
-                    <Mark s={flights ? j.flights?.status : past ? t.status : "proposed"} />
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-          <div className="glass grid grid-cols-1 gap-5 rounded-[1.5rem] p-3 sm:grid-cols-2 sm:p-4 lg:col-span-8">
-            <div className="grid grid-cols-2 gap-2 sm:col-span-1 sm:grid-cols-1">
-              {journeyStay.train.photos.map((p) => (
-                <StayFrame key={p.slot} photo={p} className="aspect-[4/3] sm:aspect-[16/10]" />
-              ))}
-            </div>
-            <div className="px-2 pb-2 sm:self-center sm:px-0 sm:pr-4">
-              <p className="font-editorial text-[1.15rem] text-bronze italic">Madinah to Makkah</p>
-              <p className="display mt-1 text-[1.9rem] leading-tight">
-                {journeyStay.train.title}
-                <Mark s={journeyStay.train.status} />
-              </p>
-              <p className="mt-2 text-[0.95rem] leading-[1.65] text-ink/72">{journeyStay.train.text}</p>
-            </div>
-          </div>
+        {/* The Haramain train panel is off the site for now (Jibril, 29 Nov 2026: "it doesn't need to be on the website"). */}
+        <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          {journeyStay.travel.map((t) => {
+            const flights = t.title === "Flights" && j.flights;
+            return (
+              <div key={t.title} className="glass rounded-[1.5rem] p-5 sm:p-6">
+                <p className="font-editorial text-[1.15rem] text-bronze italic">{t.title}</p>
+                <p className="mt-1.5 text-[0.98rem] leading-[1.6]">
+                  {flights ? `${j.flights?.value?.replace(/\.$/, "")}, return.` : t.text}
+                  <Mark s={flights ? j.flights?.status : past ? t.status : "proposed"} />
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
 

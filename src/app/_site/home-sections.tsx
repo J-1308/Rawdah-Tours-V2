@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
 
-import { anchors, closing, covers, type Faq, faqs, faqTopics, gbp, groupsBand, hajjBand, hajjRegister, hero, journeys, lastTrip, meaning, partners, paying, people, privateBand, ramadanReveal, reviews, routes, say, starts, type Status, stay, whyRawdah } from "@/app/_site/content";
+import { anchors, closing, covers, type Faq, faqs, faqTopics, fromPrice, gbp, monthly, routeText, stateLabel, groupsBand, hajjBand, hajjRegister, hero, journeys, lastTrip, meaning, partners, paying, people, privateBand, ramadanReveal, reviews, routes, say, starts, type Status, stay, whyRawdah } from "@/app/_site/content";
 import { Mark } from "@/app/_site/marks";
 import { Actions, Emblem, gutter, Heading, Label, onInk, PartnerLogo, PhotoStack, Pic, Tick, TileLink, WaSquare, WaTile } from "@/app/_site/shell";
 
@@ -86,50 +86,87 @@ export function Starts() {
   const [first, ...rest] = starts;
   const ram = journeys.find((j) => j.slug === "ramadan-umrah-2027");
   const rooms = ram?.rooms?.value ?? [];
-  const withFlights = rooms.filter((r) => !/ground/i.test(r.type)).map((r) => r.price);
   const ground = rooms.filter((r) => /ground/i.test(r.type)).map((r) => r.price);
-  const from = withFlights.length ? Math.min(...withFlights) : undefined;
+  const from = ram ? fromPrice(ram) : undefined;
   const fromGround = ground.length ? Math.min(...ground) : undefined;
+  const book = `${first.href}#${anchors.join}`;
+  const facts = ram
+    ? [
+        { k: "Dates", v: ram.dates.value, s: ram.dates.status },
+        { k: "Route", v: routeText(ram), s: ram.route.status },
+        { k: "Teachers", v: ram.teacher.value, s: ram.teacher.status },
+      ]
+    : [];
   return (
-    <section className={`pt-[clamp(2.25rem,6vw,5rem)] pb-[clamp(2.5rem,6vw,5rem)] ${gutter}`}>
-      <Heading className={h2}>Where would you like to start? ~Four ways to travel with us.~</Heading>
-      <Link href={first.href} className="start-feature group mt-7 sm:mt-9">
-        <span className="start-feature-art" aria-hidden>
-          {first.art ? <Image src={first.art.src} alt="" width={first.art.width} height={first.art.height} sizes="(min-width: 1024px) 34vw, 90vw" /> : null}
-        </span>
-        <span className="start-feature-words">
-          <span className="start-tag">
-            Our next trip <span aria-hidden>·</span> {first.tag.value}
-            <Mark s={first.tag.status} />
+    // "Where would you like to start?" and "Our trips" in one (Jibril, 29 Nov 2026: the two "look a bit redundant"):
+    // Ramadan as the main card, made of the same dark glass as the three below, with the trip's facts and its price
+    // panel; then Hajj, Private and Groups.
+    <section id="trips" className={`scroll-mt-24 pt-[clamp(2.25rem,6vw,5rem)] pb-[clamp(3rem,7vw,6rem)] ${gutter}`}>
+      <div className="flex items-end justify-between gap-6">
+        <Heading className={h2}>Where would you like to start? ~Four ways to travel with us.~</Heading>
+        <Link href={routes.trips} className="group mb-2 hidden shrink-0 items-center gap-1.5 text-[0.92rem] font-medium text-gold sm:flex">
+          Every trip <Chevron className="size-3 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+      <article className="sfx group mt-7 sm:mt-9">
+        <Link href={first.href} className="sfx-art" aria-label="Ramadan Umrah 2027">
+          {first.art ? <Image src={first.art.src} alt="" width={first.art.width} height={first.art.height} sizes="(min-width: 1024px) 30vw, 90vw" /> : null}
+        </Link>
+        <div className="sfx-words">
+          <span className="sfx-tag">
+            <span aria-hidden className="size-1.5 rounded-full bg-[#d4b072]" />
+            {ram ? (ram.stateText ?? stateLabel[ram.state]) : "Booking open"}
+            <span aria-hidden className="opacity-50">·</span> Our next trip
           </span>
-          <span className="poster-lockup start-lockup">
+          <Link href={first.href} className="poster-lockup sfx-lockup">
             <PosterLockup year="1448" word="Ramadan" line="Last 10 nights" />
-          </span>
-          <span className="start-facts">
-            <span>14 nights</span>
-            <span aria-hidden>·</span>
-            <span>Eid in the blessed lands</span>
-            <span aria-hidden>·</span>
-            <span>with GGC</span>
-          </span>
+          </Link>
+          <dl className="sfx-facts">
+            {facts.map((f) => (
+              <div key={f.k} className="contents">
+                <dt>{f.k}</dt>
+                <dd>
+                  {f.v}
+                  <Mark s={f.s} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="sfx-price">
           {from ? (
-            <span className="start-price">
-              <span>
-                <strong>{gbp(from)}</strong> with flights
-              </span>
-              {fromGround ? (
+            <div>
+              <p className="sfx-from">From</p>
+              <p className="sfx-amounts">
                 <span>
-                  <strong>{gbp(fromGround)}</strong> ground only
+                  <strong>{gbp(from)}</strong> with flights
                 </span>
+                {fromGround ? (
+                  <span>
+                    <strong>{gbp(fromGround)}</strong> ground only
+                  </span>
+                ) : null}
+              </p>
+              {ram?.deposit ? (
+                <p className="sfx-deposit">
+                  {gbp(ram.deposit.value)} deposit
+                  {ram.months ? `, then ${ram.months.value} × ${gbp(monthly(from, ram.deposit.value, ram.months.value))}` : ""}
+                  <Mark s={ram.months?.status ?? ram.deposit.status} />
+                </p>
               ) : null}
-            </span>
+            </div>
           ) : null}
-          <span className="btn-gilt start-go">
-            See Ramadan 2027 <Chevron className="size-3 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </span>
-      </Link>
-      <ul className="start-list mt-4 sm:mt-6">
+          <div className="sfx-actions">
+            <Link href={book} className="btn-gilt group/b flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[0.95rem] px-5 text-[0.95rem] font-medium">
+              Book your place <Chevron className="size-3 transition-transform group-hover/b:translate-x-0.5" />
+            </Link>
+            <Link href={first.href} className="sfx-more">
+              See the trip
+            </Link>
+          </div>
+        </div>
+      </article>
+      <ul className="start-list mt-4 sm:mt-5">
         {rest.map((s) => (
           <li key={s.title}>
             <Link href={s.href} className="start-card group">
@@ -149,6 +186,9 @@ export function Starts() {
           </li>
         ))}
       </ul>
+      <Link href={routes.trips} className="group mt-6 flex items-center gap-1.5 text-[0.92rem] font-medium text-gold sm:hidden">
+        Every trip <Chevron className="size-3 transition-transform group-hover:translate-x-0.5" />
+      </Link>
     </section>
   );
 }
