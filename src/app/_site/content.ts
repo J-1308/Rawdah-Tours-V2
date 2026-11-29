@@ -145,6 +145,9 @@ export const hero = {
     ramadanReveal ? v("Ramadan Umrah 2027: 27 Feb – 13 Mar", "confirmed") : v("Ramadan 1448 with GGC: coming soon", "confirmed"), // GGC × Rawdah
     v("Hajj booked through Nusuk", "confirmed"), // LIVE
   ],
+  /** The hero photograph, shown whole at its own shape (Jibril, 29 Nov 2026: the old one was "very bad quality" and
+      the fade looked "like a power point"; this is his pick for the Ramadan hero, the sharpest group photo we have). */
+  photo: { src: "/images/group-photos/group-photos-03.jpg", width: 3000, height: 2250, alt: "A Rawdah group in ihram at night, lit arcades and a minaret behind them." },
   /** The hero's layered photographs: a tall main photo, one overlapping it, one behind. */
   mosaic: [
     { src: "/images/group-photos/group-photos-01.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
@@ -161,7 +164,7 @@ export const hero = {
 export const starts = [
   { title: ramadanReveal ? "Ramadan 2027" : "Ramadan 1448", text: "The last ten nights in Makkah, then Eid in the blessed lands.", href: routes.nextUmrah, tag: ramadanReveal ? v("27 Feb – 13 Mar 2027", "confirmed") : v("Coming soon", "confirmed"), photo: { src: "/images/brand/ramadan-1448-art-cut.png", position: "object-contain" }, art: { src: "/images/brand/ramadan-1448-art-cut.png", width: 830, height: 622 } },
   { title: "Hajj 2027", text: "Register your interest now. Packages open on Nusuk.", href: routes.hajj, tag: v("Open now", "confirmed"), photo: { src: slot("hajj-arafah"), position: "object-[45%_40%]" } },
-  { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "draft"), photo: { src: slot("family-haram"), position: "object-[50%_50%]" } },
+  { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "draft"), photo: { src: slot("family-madinah"), position: "object-[50%_45%]" } }, // not the Ka‘bah (Jibril, 29 Nov 2026) until Rawdah sends a family photo
   { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "draft"), photo: { src: "/images/teaching/teaching-01.jpg", position: "object-[50%_30%]" } },
 ];
 
@@ -216,7 +219,7 @@ export const lastTrip = {
 
 /** V1's "Why Choose Rawdah", in its own words where it had them. */
 export const whyRawdah = {
-  headline: "Why choose Rawdah",
+  headline: "Why choose Rawdah. ~Teachers with every group.~",
   photo: { src: "/images/vest-back/vest-back-02.jpg", alt: "The back of a Rawdah Tours fleece, the logo among the date palms.", caption: "The Rawdah team, August 2026" },
   reasons: [
     { title: "Daily talks and reminders", text: "Certified ustadhs are with the group from the first day to the last, with a reminder each day and someone to ask.", status: "evidenced" as Status }, // V1
@@ -470,14 +473,14 @@ export const teachers = [
     photo: { src: "/images/portraits/issa-uthman.jpg", alt: "Ustadh Issa Uthman", position: "object-[40%_25%]", width: 1719, height: 1679 },
   },
   {
-    /** The special guest sheikh on Ramadan Umrah 2027 (Jibril and the GGC × Rawdah poster, 19 Nov 2026). Shown on that
-        trip only (tripOnly), not in the site-wide team. Spelt as on the poster. */
-    tripOnly: true,
+    /** The special guest sheikh on Ramadan Umrah 2027 (Jibril and the GGC × Rawdah poster, 19 Nov 2026). With the guest
+        sheikhs site-wide, beside Ustadh Abdulrahman Hassan (Jibril, 29 Nov 2026: "we should have yahya rabi in there and
+        also in guest sheikhs"). Spelt as on the poster; the bio is the Ramadan page's confirmed one. */
     name: "Sheikh Yahya Raaby",
     role: "Special guest sheikh, Ramadan Umrah 2027",
-    does: "Special guest sheikh",
+    does: "Special guest sheikh · Ramadan 2027",
     guest: true,
-    bio: v("Our special guest sheikh for Ramadan 1448.", "confirmed"),
+    bio: v("A Qur’an reciter known for his calm, moving recitation. Sheikh Yahya teaches Arabic and the Islamic sciences at Badr Academy, and gives lectures and Friday khutbahs across the UK and abroad.", "confirmed"),
     photo: { src: "/images/portraits/yahya-raaby.jpg", alt: "Sheikh Yahya Raaby", position: "object-[50%_30%]" },
   },
   {
@@ -524,7 +527,7 @@ export const trust = {
 };
 
 export const people = {
-  headline: "The people who will walk with you", // V1
+  headline: "The people who will walk with you. ~Certified ustadhs and the Rawdah team.~", // V1; tail from the hero copy
   text: "Rawdah Tours was founded by Brother Ayuub and Ustadh Issa. Every trip is guided by certified ustadhs and looked after by the Rawdah Tours team.",
   /** The team behind them, in one line (DRAFT: Rawdah to confirm who travels besides the teachers). */
   team: v("Behind them, the Rawdah team: from your first message to the airport, and on the ground in Madinah and Makkah.", "draft"),
@@ -1410,7 +1413,9 @@ export const privatePage = {
     { title: "Your order, your pace", text: "Madinah or Makkah first, as many nights in each as you like.", status: "proposed" as Status },
     { title: "Visa and transport", text: "We process your visa and arrange your transport on the ground.", status: "confirmed" as Status },
   ],
-  photo: { src: slot("family-haram"), alt: "The Ka‘bah and the clock tower under a blue sky.", position: "object-[50%_50%]" },
+  /** Not the Ka‘bah (Jibril, 29 Nov 2026: "not of the kaaba like rn"): the umbrellas of Masjid an-Nabawi until Rawdah
+      sends a real family photo. */
+  photo: { src: slot("family-madinah"), alt: "Pilgrims walking beneath the umbrellas of Masjid an-Nabawi.", position: "object-[50%_45%]" },
 };
 
 /* ------------------------------------------------------------------------ */

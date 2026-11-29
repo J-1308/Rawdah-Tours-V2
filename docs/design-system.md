@@ -238,6 +238,18 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   a small plane crosses each flight card (`.plane-run`, moved by transform); form steps slide in (`.step-in`).
   Cut after the Opus review (18 Nov 2026): the price count-up (it showed wrong prices mid-count) and the star drift. Rawdah's own: none of it from The Umrah Experience (ADR 0001).
 
+- **Premium pass (29 Nov 2026, Jibril: the titles and the top "look flat"; the hero looked "like a power point", its photo
+  "very bad quality"; he likes the restraint of Apple's site).** The home hero is now words first, centred (label, a
+  two-line title, the line, the buttons, the facts), then the photograph whole at its own shape in a framed card with
+  a warm light behind it, settling from 90% to full size as it scrolls in (`.hero-x`, scroll-driven, off with reduced
+  motion). No fade, no crop. The photo is `group-photos-03` (3000px, night, ihram), not the over-sharpened lobby shot.
+  Titles: weight 500, tracking −0.022em, a quiet vertical sheen in the letters (espresso on cream, cream to champagne
+  on the dark), and an optional softer second half written `~like this~` in the copy (`.title-soft`, solid colour so
+  the sheen can't show through). The Ramadan start card is lit from within with a gold edge and a real shadow on the
+  espresso; the small cards are glass with a lit top edge. Sheikh Yahya Raaby now shows with the guest sheikhs
+  site-wide. Private & family uses the Madinah umbrellas (slot `family-madinah`), not the Ka‘bah, until Rawdah sends a
+  family photo.
+
 ## 8. Photography
 
 Only Rawdah's own trip photos and portraits; true captions; never words over a face. More photos and video are

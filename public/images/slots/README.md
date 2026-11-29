@@ -9,8 +9,8 @@ and the frame becomes the photo. No code change needed.
 | `hajj-arafah` | Hajj 2027: the top of the Hajj page, and the Hajj row in "Where would you like to start" | Pilgrims on the Day of Arafah | "Mount Arafat Hajj" |
 | `hajj-makkah` | Hajj 2027: the trip card on the home page and Trips page | Masjid al-Haram from above | "Makkah aerial" |
 | `hajj-mina` | Not shown at the moment (the Hajj start row uses `hajj-arafah` since 1 Nov 2026) | The white tents of Mina stretching into the distance | "Mina tents", "Mina tent city Hajj" |
-| `family-haram` | Home, "Where would you like to start": the Private & family card; the top of the Private & family page | A parent and child walking together at the Haram, seen from behind | "father son Masjid al-Haram", "family Kaaba back view" |
-| `family-madinah` | Home, the "Private Umrah" section | A family at Masjid an-Nabawi under the umbrellas, from behind or far off | "family Masjid Nabawi umbrellas", "Madinah family mosque" |
+| `family-haram` | Not shown at the moment (29 Nov 2026, Jibril: no Ka‘bah photo for Private & family; `family-madinah` stands in) | A parent and child walking together at the Haram, seen from behind | "father son Masjid al-Haram", "family Kaaba back view" |
+| `family-madinah` | Home, the "Private Umrah" section and the Private & family card in "Where would you like to start"; the top of the Private & family page | A family at Masjid an-Nabawi under the umbrellas, from behind or far off | "family Masjid Nabawi umbrellas", "Madinah family mosque" |
 | `groups-masjid` | Home, the "Groups & organisations" section | A UK masjid or community talk: people seated, listening, from behind | "UK mosque lecture", "halaqa study circle mosque" |
 | `hotel-novotel-thakher` | Ramadan Umrah 2027 page: the Makkah hotel card | Novotel Thakher City Makkah, the hotel or a room | The hotel's official site (Accor / Novotel) |
 | `hotel-al-manakha-rotana` | Ramadan Umrah 2027 page: the Madinah hotel card | Al Manakha Rotana, the hotel or a room | The hotel's official site (Rotana) |

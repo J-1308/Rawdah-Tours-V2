@@ -55,11 +55,20 @@ export function Label({ children, tone = "ink", className = "" }: { children: Re
  * key words in asterisks: "Ten nights in *Makkah*". They take Rawdah's gilt, in the Cormorant italic: never The Umrah
  * Company's upright bronze. `plain` strips the asterisks where a title is used as plain text.
  */
+/** Headline marks: *words* come out in gilt; ~words~ are the softer second half of a two-tone title (29 Nov 2026). */
 export function gild(text: ReactNode): ReactNode {
-  if (typeof text !== "string" || !text.includes("*")) return text;
-  return text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i} className="gild">{part}</em> : part));
+  if (typeof text !== "string" || !/[*~]/.test(text)) return text;
+  return text.split(/(\*[^*]+\*|~[^~]+~)/).map((part, i) =>
+    part.startsWith("*") && part.endsWith("*") && part.length > 2 ? (
+      <em key={i} className="gild">{part.slice(1, -1)}</em>
+    ) : part.startsWith("~") && part.endsWith("~") && part.length > 2 ? (
+      <span key={i} className="title-soft">{part.slice(1, -1)}</span>
+    ) : (
+      part
+    ),
+  );
 }
-export const plain = (text: string) => text.replace(/\*/g, "");
+export const plain = (text: string) => text.replace(/[*~]/g, "").replace(/\s+/g, " ").trim();
 
 /** A Cormorant headline. Words in asterisks come out in gilt. */
 export function Heading({ as: Tag = "h2", children, className = "", id }: { as?: "h1" | "h2" | "h3"; children: ReactNode; className?: string; id?: string }) {

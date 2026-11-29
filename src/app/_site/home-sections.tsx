@@ -28,48 +28,45 @@ function Dot() {
 /* ------------------------------------------------------------------------ */
 
 export function Hero() {
-  const [a] = hero.mosaic;
+  const photo = hero.photo;
   return (
-    <section className="wash-hero relative isolate overflow-hidden">
-      {/* The photograph across the full width, dissolving into the ground; the words beneath it, the mark embossed behind them. */}
-      <div className="settle relative h-[min(17.5rem,64vw)] w-full sm:h-[min(30rem,70vw)] lg:h-[min(60svh,42vw)]">
-        <Image src={a.src} alt={a.alt} fill priority quality={85} sizes="100vw" className="night-photo object-cover object-[50%_68%] sm:object-[50%_55%] lg:object-[50%_50%]" />
+    <section className="hero-x wash-hero relative isolate overflow-hidden">
+      {/* Words first, centred, with room to breathe; then the photograph whole, at its own shape, framed: no fade. */}
+      <div className={`hero-x-words ${gutter}`}>
+        <Label className="hero-step justify-center">{hero.label}</Label>
+        <Heading as="h1" className="hero-x-title mx-auto mt-5 text-ink">
+          {/* Word by word on arrival (globals.css, "motion"). */}
+          {hero.headline.split(" ").map((w, i) => (
+            <Fragment key={i}>
+              <span className="hero-word" style={{ "--w": i } as CSSProperties}>
+                {w}
+              </span>{" "}
+            </Fragment>
+          ))}
+        </Heading>
+        <p className="hero-step mx-auto mt-6 max-w-[36rem] text-[1.05rem] leading-[1.7] text-ink/72 sm:text-[1.12rem]" style={{ "--d": "650ms" } as CSSProperties}>
+          {hero.text.value}
+          <Mark s={hero.text.status} />
+        </p>
+        <div className="hero-step" style={{ "--d": "800ms" } as CSSProperties}>
+          <Actions primary={{ label: ramadanReveal ? "See Ramadan 2027" : "Register for Hajj 2027", href: ramadanReveal ? routes.nextUmrah : hajjRegister }} waText={say.general} className="mt-8 justify-center sm:mt-9" />
+        </div>
+        <ul style={{ "--d": "950ms" } as CSSProperties} className="hero-step mt-7 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[0.875rem] text-ink/65 sm:mt-9">
+          {hero.facts.map((f) => (
+            <li key={f.value} className="flex items-start gap-2.5">
+              <Dot />
+              <span>
+                {f.value}
+                <Mark s={f.status} />
+              </span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <Emblem className="pointer-events-none absolute top-[18%] left-[-14%] -z-10 h-[90%] watermark lg:top-auto lg:bottom-[-22%] lg:left-[-5%] lg:h-[85%]" />
-      <div className={`relative grid grid-cols-1 lg:-mt-[clamp(5rem,7vw,7.5rem)] lg:grid-cols-12 lg:items-end lg:gap-x-12 ${gutter}`}>
-        <div className="-mt-8 sm:-mt-12 lg:col-span-7 lg:mt-0">
-          <Label className="hero-step">{hero.label}</Label>
-          <Heading as="h1" className="mt-4 text-[clamp(2.9rem,5.8vw,6rem)] text-ink sm:mt-5">
-            {/* Word by word on arrival (globals.css, "motion"). */}
-            {hero.headline.split(" ").map((w, i) => (
-              <Fragment key={i}>
-                <span className="hero-word" style={{ "--w": i } as CSSProperties}>
-                  {w}
-                </span>{" "}
-              </Fragment>
-            ))}
-          </Heading>
-        </div>
-        <div className="pb-[clamp(3.5rem,9vw,7rem)] lg:col-span-5 lg:pb-[clamp(4.5rem,6vw,6.5rem)]">
-          <p className="hero-step mt-5 max-w-[33rem] text-[1.02rem] leading-[1.7] text-ink/70 sm:mt-6 sm:text-[1.04rem] sm:leading-[1.75] lg:mt-0" style={{ "--d": "650ms" } as CSSProperties}>
-            {hero.text.value}
-            <Mark s={hero.text.status} />
-          </p>
-          <div className="hero-step" style={{ "--d": "800ms" } as CSSProperties}>
-            <Actions primary={{ label: ramadanReveal ? "See Ramadan 2027" : "Register for Hajj 2027", href: ramadanReveal ? routes.nextUmrah : hajjRegister }} waText={say.general} className="mt-7 sm:mt-9 lg:mt-7" />
-          </div>
-          <ul style={{ "--d": "950ms" } as CSSProperties} className="hero-step mt-7 flex flex-wrap gap-x-7 gap-y-2 text-[0.875rem] text-ink/65 sm:mt-10 sm:gap-y-2.5 lg:mt-8">
-            {hero.facts.map((f) => (
-              <li key={f.value} className="flex items-start gap-2.5">
-                <Dot />
-                <span>
-                  {f.value}
-                  <Mark s={f.status} />
-                </span>
-              </li>
-            ))}
-          </ul>
-        </div>
+      <div className={`hero-x-stage ${gutter}`}>
+        <figure className="hero-x-photo">
+          <Image src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} priority quality={85} sizes="(min-width: 1360px) 1240px, 94vw" />
+        </figure>
       </div>
     </section>
   );
@@ -91,7 +88,7 @@ export function Starts() {
   const fromGround = ground.length ? Math.min(...ground) : undefined;
   return (
     <section className={`pt-[clamp(2.25rem,6vw,5rem)] pb-[clamp(2.5rem,6vw,5rem)] ${gutter}`}>
-      <Heading className="text-[clamp(2.2rem,3.6vw,3.4rem)]">Where would you like to start?</Heading>
+      <Heading className={h2}>Where would you like to start? ~Four ways to travel with us.~</Heading>
       <Link href={first.href} className="start-feature group mt-7 sm:mt-9">
         <span className="start-feature-art" aria-hidden>
           {first.art ? <Image src={first.art.src} alt="" width={first.art.width} height={first.art.height} sizes="(min-width: 1024px) 34vw, 90vw" /> : null}
@@ -160,7 +157,7 @@ export function Trips() {
   return (
     <section id="trips" className={`scroll-mt-24 pt-[clamp(2rem,6vw,5rem)] pb-[clamp(3.25rem,9vw,8rem)] ${gutter}`}>
       <div className="flex items-end justify-between gap-6">
-        <Heading className={h2}>Our trips</Heading>
+        <Heading className={h2}>Our trips. ~Guided from start to finish.~</Heading>
         <Link href={routes.trips} className="group mb-2 flex items-center gap-1.5 text-[0.92rem] font-medium text-bronze">
           Every trip <Chevron className="size-3 transition-transform group-hover:translate-x-0.5" />
         </Link>
