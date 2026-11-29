@@ -27,7 +27,8 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
         <AnnouncementStrip />
       </NotOn>
       <SiteHeader />
-      <main id="main">{children}</main>
+      {/* The Ramadan page's look on every page (preview, 29 Nov 2026). */}
+      <main id="main" className="skin-1448">{children}</main>
       <SiteFooter />
       <WhatsAppFloat />
       <MobileBar />
