@@ -241,7 +241,8 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
 - **Premium pass (29 Nov 2026, Jibril: the titles and the top "look flat"; the hero looked "like a power point", its photo
   "very bad quality"; he likes the restraint of Apple's site).** The home hero keeps its original layout (Jibril, same
   evening: "more similar to what it was, just a better version"): the photograph full width, the words set into its
-  lower part. Now the photo is `group-photos-03` (3000px, night, ihram), not the over-sharpened lobby shot, and the
+  lower part. The photo is `group-photos-07`, Jibril's clean, ungraded copy of the lobby group photo (it replaces the
+  over-sharpened `group-photos-01` everywhere), and the
   straight-line mask that turned grey is replaced by an eased espresso wash (`.hero-y-photo::after`, ten stops, plus
   soft pools behind the words on desktop), so the photo stays rich and melts into the brown. The group sits high
   enough that the words land on dark. (A centred, framed product-page hero was tried and dropped.)

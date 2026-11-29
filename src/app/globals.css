@@ -2156,7 +2156,7 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
 .top-zone .title-soft, .night .title-soft { -webkit-text-fill-color: #7f705f; color: #7f705f; }
 
 /* The hero: the photograph full width, sharp, the words set into its lower part (29 Nov 2026, second take). */
-.hero-y-photo { position: relative; width: 100%; height: min(112vw, 34rem); }
+.hero-y-photo { position: relative; width: 100%; height: min(84vw, 34rem); }
 @media (min-width: 40rem) { .hero-y-photo { height: min(78vw, 40rem); } }
 @media (min-width: 64rem) { .hero-y-photo { height: min(84svh, 50vw); min-height: 36rem; } }
 /* The wash: many stops on an ease-out curve, so there is no edge and no grey middle; a little shade under the header;
@@ -2166,8 +2166,8 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
   background:
     linear-gradient(to bottom, rgb(27 20 16 / 0.42) 0%, rgb(27 20 16 / 0) 16%),
     linear-gradient(to top,
-      #1b1410 0%, rgb(27 20 16 / 0.97) 9%, rgb(27 20 16 / 0.9) 17%, rgb(27 20 16 / 0.78) 25%, rgb(27 20 16 / 0.62) 33%,
-      rgb(27 20 16 / 0.45) 41%, rgb(27 20 16 / 0.29) 49%, rgb(27 20 16 / 0.16) 57%, rgb(27 20 16 / 0.07) 65%, rgb(27 20 16 / 0) 74%);
+      #1b1410 0%, rgb(27 20 16 / 0.9) 8%, rgb(27 20 16 / 0.66) 16%, rgb(27 20 16 / 0.4) 24%, rgb(27 20 16 / 0.18) 32%,
+      rgb(27 20 16 / 0.06) 40%, rgb(27 20 16 / 0) 48%);
 }
 @media (min-width: 64rem) {
   .hero-y-photo::after {
@@ -2181,7 +2181,7 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
   }
 }
 /* The words rise into the photo's lower part. */
-.hero-y-words { margin-top: clamp(-9rem, -26vw, -6rem); }
+.hero-y-words { margin-top: clamp(-3rem, -8vw, -1.5rem); }
 @media (min-width: 64rem) { .hero-y-words { margin-top: clamp(-17rem, -16vw, -12rem); } }
 .hero-y-title { filter: drop-shadow(0 2px 22px rgb(0 0 0 / 0.38)); }
 .skin-1448 .top-zone .hero-y-title .hero-word {

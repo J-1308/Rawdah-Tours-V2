@@ -35,7 +35,7 @@ export function Hero() {
           photograph across the full width, sharp, with the words set into its lower part. No straight-line fade: an eased
           espresso wash, so the photo stays rich and melts into the brown instead of turning grey. */}
       <div className="hero-y-photo settle">
-        <Image src={photo.src} alt={photo.alt} fill priority quality={88} sizes="100vw" className="object-cover object-[50%_70%] lg:object-[50%_88%]" />
+        <Image src={photo.src} alt={photo.alt} fill priority quality={88} sizes="100vw" className="object-cover object-[50%_78%] lg:object-[50%_72%]" />
       </div>
       <div className={`hero-y-words relative grid grid-cols-1 lg:grid-cols-12 lg:items-end lg:gap-x-12 ${gutter}`}>
         <div className="lg:col-span-7 lg:pb-[clamp(4rem,5.5vw,6rem)]">
@@ -530,7 +530,7 @@ export function GroupsBand() {
           <PhotoStack
             photos={[
               { src: groupsBand.photo.src, alt: groupsBand.photo.alt, position: groupsBand.photo.position },
-              { src: "/images/group-photos/group-photos-01.jpg", alt: "A Rawdah group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
+              { src: "/images/group-photos/group-photos-07.jpg", alt: "A Rawdah group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
             ]}
             className="rise mx-auto max-w-[32rem]"
           />

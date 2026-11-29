@@ -146,11 +146,11 @@ export const hero = {
     v("Hajj booked through Nusuk", "confirmed"), // LIVE
   ],
   /** The hero photograph, shown whole at its own shape (Jibril, 29 Nov 2026: the old one was "very bad quality" and
-      the fade looked "like a power point"; this is his pick for the Ramadan hero, the sharpest group photo we have). */
-  photo: { src: "/images/group-photos/group-photos-03.jpg", width: 3000, height: 2250, alt: "A Rawdah group in ihram at night, lit arcades and a minaret behind them." },
+      the fade looked "like a power point"; his clean, ungraded copy of the lobby group photo replaces the over-sharpened one everywhere, 29 Nov 2026). */
+  photo: { src: "/images/group-photos/group-photos-07.jpg", width: 2400, height: 1600, alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah." },
   /** The hero's layered photographs: a tall main photo, one overlapping it, one behind. */
   mosaic: [
-    { src: "/images/group-photos/group-photos-01.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
+    { src: "/images/group-photos/group-photos-07.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
     { src: "/images/group-photos/group-photos-05.jpg", alt: "A Rawdah group on the roof of Masjid an-Nabawi at golden hour, a minaret behind them.", position: "object-[50%_58%]" },
     { src: "/images/group-photos/group-photos-02.jpg", alt: "The group together on the hill at Uhud, mountains behind them.", position: "object-[50%_70%]" },
     { src: "/images/friends/friends-09.jpg", alt: "Two travellers in ihram at night in Makkah, the clock tower lit green behind them.", position: "object-[50%_40%]" },
@@ -322,7 +322,7 @@ export const journeyStay = {
       text: "A five-star hotel in the Jabal Omar development beside Masjid al-Haram, with breakfast each day.",
       status: "evidenced" as Status,
       photos: [
-        { src: "/images/group-photos/group-photos-01.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar.", position: "object-[50%_55%]", caption: "Our group in the lobby, August 2026" },
+        { src: "/images/group-photos/group-photos-07.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar.", position: "object-[50%_55%]", caption: "Our group in the lobby, August 2026" },
         { slot: "A room" },
         { slot: "The view" },
         { slot: "Breakfast" },
@@ -930,7 +930,7 @@ export const ramadanFull: Journey = {
       label: "The journey",
       title: "Fourteen nights, *the last ten in Makkah*",
       photo: {
-        src: "/images/group-photos/group-photos-01.jpg",
+        src: "/images/group-photos/group-photos-07.jpg",
         width: 2400,
         height: 1600,
         alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.",
