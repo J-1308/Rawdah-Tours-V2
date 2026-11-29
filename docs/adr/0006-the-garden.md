@@ -355,3 +355,9 @@ the words, not by patterned grounds. `GardenLeaves` remains available but is not
 - "I don't like how it looks right now in terms of the Path of Purity part": our last trip (`LastTripFeature`) went
   photo-led, with Ustadh Abdulrahman Hassan first (his reminder large, his portrait card beside it), the trip as chips,
   "Led by the same team as this trip", and a row of five photos. The roof photo moved to Madinah so nothing repeats.
+
+## Addendum, 29 November 2026: brown and gold
+
+Jibril: "I want it to be all brown, and I don't want any more green in it… brown and golden." The poster skin's olive
+and the Rawdah's green are replaced by browns of the same lightness and by bronze and gold. The garden stays in the
+path, the glyphs and the words; it no longer has a colour of its own. WhatsApp buttons follow the palette too.

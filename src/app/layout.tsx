@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 // One-page mode wears the poster's olive at the top and foot (data-skin below), so the browser bar matches.
-export const viewport: Viewport = { themeColor: "#45442e", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#46372d", viewportFit: "cover" };
 
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

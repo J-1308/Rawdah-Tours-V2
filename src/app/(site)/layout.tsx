@@ -8,7 +8,6 @@ import { NotOn, PageWatch } from "@/app/_site/page-watch";
 import { ClickTracking, SourceCapture } from "@/app/_site/tracking";
 import { AnnouncementStrip, SiteFooter } from "@/app/_site/shell";
 import { MobileBar, WhatsAppFloat } from "@/app/_site/whatsapp";
-import { LookSwitch } from "@/app/_site/look-switch";
 
 /**
  * Every public page: the review-marks frame, the Hajj 2027 line, the header,
@@ -33,7 +32,6 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
       <SiteFooter />
       <WhatsAppFloat />
       <MobileBar />
-      <LookSwitch />
     </MarksFrame>
   );
 }

@@ -93,7 +93,7 @@ export function TileLink({ href, children, tone = "ink", className = "", pad = "
 
 /** WhatsApp as a soft button with the glyph. */
 export function WaTile({ text, trip, label = "WhatsApp us", tone = "line-ink", className = "" }: { text: string; trip?: string; label?: string; tone?: "solid" | "line-ink" | "line-canvas"; className?: string }) {
-  const look = tone === "solid" ? "bg-wa text-white shadow-[0_14px_30px_-16px_rgb(31_168_85/0.7)] hover:brightness-95" : btnTone[tone];
+  const look = tone === "solid" ? "bg-wa text-white shadow-[0_14px_30px_-16px_rgb(138_106_60/0.6)] hover:brightness-95" : btnTone[tone];
   return (
     <a href={wa(text, trip)} target="_blank" rel="noopener noreferrer" className={`${btnBase} gap-3 px-6 ${look} ${className}`}>
       <WaGlyph className={`size-5 ${tone === "solid" ? "" : "text-wa"}`} />
@@ -338,7 +338,7 @@ export function ConfirmedPending({
   const list = (title: string, items: { title: string; text: string }[], settled: boolean) => (
     <div className="wash-linen rounded-[1.5rem] border border-ink/8 p-6">
       <p className="flex items-center gap-2.5 font-editorial text-[1.45rem]">
-        <span aria-hidden className={`size-2.5 rounded-full ${settled ? "bg-[#6f9a74]" : "border-[1.5px] border-gold"}`} />
+        <span aria-hidden className={`size-2.5 rounded-full ${settled ? "bg-[#c9a45c]" : "border-[1.5px] border-gold"}`} />
         {title}
       </p>
       <ul className="mt-3 sm:grid sm:grid-cols-2 sm:gap-x-8">
