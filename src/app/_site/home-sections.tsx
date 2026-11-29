@@ -168,6 +168,8 @@ export function Trips() {
       <div className="mt-9 grid gap-5">
         {journeys
           .filter((j) => j.state !== "past")
+          // Ramadan 2027 first, then Hajj (Jibril, 29 Nov 2026).
+          .sort((a, b) => Number(b.slug === "ramadan-umrah-2027") - Number(a.slug === "ramadan-umrah-2027"))
           .map((j) => (
             <TripRow key={j.slug} j={j} />
           ))}
