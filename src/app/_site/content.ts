@@ -22,6 +22,7 @@
  * Nothing marked proposed, to confirm or sample may reach the live domain.
  */
 
+import { HOME_PATH } from "@/lib/site-mode";
 import { getTrip } from "@/lib/trips";
 import { slot, slotFilled } from "@/app/_site/slots";
 
@@ -89,12 +90,12 @@ export const routes = {
   hajj: "/trips/hajj-2027",
   nextUmrah: "/trips/ramadan-umrah-2027",
   /** The last trip has no page of its own: it lives in the "Our last trip" section on the home page. */
-  lastTrip: "/#last-trip",
+  lastTrip: `${HOME_PATH}#last-trip`,
   private: "/private-umrah",
   groups: "/groups",
   about: "/about",
   contact: "/about#contact",
-  questions: "/#questions",
+  questions: `${HOME_PATH}#questions`,
 } as const;
 
 /** Where the "join" panel sits on a trip page, and the register form below it. */
@@ -110,7 +111,7 @@ export const tripLinks = [
 ];
 
 export const nav = [
-  { label: "Home", href: "/" },
+  { label: "Home", href: HOME_PATH },
   { label: "Hajj 2027", href: routes.hajj },
   { label: "Umrah trips", href: routes.trips, children: tripLinks.slice(1) },
   { label: "Private & family", href: routes.private },

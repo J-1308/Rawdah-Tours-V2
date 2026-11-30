@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { anchors, routes } from "@/app/_site/content";
-import { ONE_PAGE, ONE_PAGE_HOME } from "@/lib/site-mode";
+import { HOME_PATH, ONE_PAGE, ONE_PAGE_HOME } from "@/lib/site-mode";
 
 /**
  * The desktop header's links (Jibril, 24 Nov 2026: "real links… with the current section highlighted while scrolling").
@@ -22,7 +22,7 @@ const SECTIONS = [
 ];
 
 const PAGES = [
-  { href: "/", label: "Home" },
+  { href: HOME_PATH, label: "Home" },
   { href: ONE_PAGE_HOME, label: "Ramadan 2027" },
   { href: routes.private, label: "Private & family" },
   { href: routes.groups, label: "Groups" },
