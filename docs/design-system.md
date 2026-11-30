@@ -116,6 +116,16 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   framed photos (`.rise`, with the photo easing out of a slight zoom) rise into view, on phones too. Only elements
   still below the screen at load are hidden, so nothing in view blinks; add `data-reveal` to opt anything else in.
 - **Buttons:** a light sweep across `.btn-sand` on hover. Photos zoom very slightly on hover.
+- **Brown and gold, no green (29 Nov 2026, Jibril: "I want it to be all brown… different shades of brown… brown and
+  golden. So get rid of all green"):** every olive and green on the poster skin is now Rawdah's own espresso and gold,
+  the palette the site started with (same day, Jibril: the first conversion "made it lighter… keep it like dark brown,
+  the brown that we started with"): the header, phone bar, night and footer `#1b1410` (with `#241b16` and `#2d221c`
+  for insets), gold `#c6a978` and bronze `#d6bf96` on the dark, ink `#3a2b24`, bronze `#80613a` and gold `#bfa27a` on
+  the cream, and the gold buttons on the dark. Only the one cream (`#f4efe4`) stays from the poster skin. Madinah's green accents (the gilt word, labels, the garden glyphs) are bronze and gold
+  (`#80613a`, `#8a6a3c`); the open-trip dots are gold; the WhatsApp buttons and icons are bronze on cream and gold on
+  the dark top, not WhatsApp green (`--color-wa`). Wherever this file still says "olive" or "green" for the poster skin,
+  read brown and bronze. Checked with a scan of every rendered colour on the Ramadan page, the thank-you page and the
+  legal pages at 390px and 1440px: no green left. Photos and the poster's Makkah artwork keep their own colours.
 - **One cream, one night (24 Nov 2026, Jibril: five off-whites "read grey and patchy, with visible seams"; ADR 0006
   addendum):** on the poster skin every day section, hero included, is one warm cream, `--cream: #f4efe4`
   (`--color-canvas`); cards and insets sit on it in white glass (`--glass-bg`), not in other creams; no washes or bands
@@ -158,7 +168,7 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   phones; the old poster with its 2026 prices, the facts table, the team list and the hotel stars dropped); Ramadan in the Haram on the night ground before the flights and hotels (`HaramNights`: Taraweeh,
   qiyam and Laylat al-Qadr, iftar in the Haram, the khatm; tall photo cards); hotel cards with how far each is from
   the Haram (`.hotel-walk`, on foot or by shuttle), two sentences and feature chips, from the hotels' own listings;
-  the ended early bird crossed out beside every price (hero, join panel, packages table, phone bar); a Hajj 2027 band
+  the ended early bird crossed out beside every price (hero, join panel, packages table, phone bar); in the packages table (`PackageGrid`) each room's "4 sharing" stays on one line, so a phone row is two lines, not three (21 Nov 2026); a Hajj 2027 band
   in the guest panel's olive at the foot (`OtherTripBand`, to WhatsApp in one-page mode). Final pass for the one-page
   launch (19 Nov 2026): no photo placeholders; Ramadan in the Haram is words only (`.nights-list`, numbered); what's
   included is icon tiles without photos; who it's for under the trip's two sentences (`ForWho`); Why Rawdah with the
@@ -205,7 +215,7 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   `.label` as gilt Montserrat capitals, body text stronger; the garden path's `.gp-progress` gilt line fills with scroll.
   Eighth pass: `JourneySection` merges the package, the nights and our journey; `Highlights` (`.highlights`) is the
   page's one numbered list; photos show uncropped (`HotelPlates`, `.host-frame`, `.past-strip`; a swiped strip that
-  bleeds to the screen edge sets `scroll-padding-inline` to its padding, or snapping opens it flush left; each `.past-shot` is `min-content` wide, so a caption wraps to its photo, not past it); the feature band's
+  bleeds to the screen edge sets `scroll-padding-inline` to its padding, or snapping opens it flush left; each `.past-shot` is `min-content` wide, so a caption wraps to its photo, not past it; the two `.host` cards span the same two subgrid rows, so the shorter portrait sits on the shared baseline and both role lines start level); the feature band's
   icons draw in and a light crosses it.
   Tenth pass: the hero is `LockupHero` (`.rl-*`: lettering, artwork, two gold price tiles, one gilt button); gold
   only at key points (buttons, prices, current chapter, the band, night stars), headline accents in olive italic; one
@@ -227,6 +237,28 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   wrapper is what's revealed, `data-rv-skip` inside); flight and hotel cards lift in turn (`data-rv` sets the order);
   a small plane crosses each flight card (`.plane-run`, moved by transform); form steps slide in (`.step-in`).
   Cut after the Opus review (18 Nov 2026): the price count-up (it showed wrong prices mid-count) and the star drift. Rawdah's own: none of it from The Umrah Experience (ADR 0001).
+
+- **Premium pass (29 Nov 2026, Jibril: the titles and the top "look flat"; the hero looked "like a power point", its photo
+  "very bad quality"; he likes the restraint of Apple's site).** The home hero keeps its original layout (Jibril, same
+  evening: "more similar to what it was, just a better version"): the photograph full width, the words set into its
+  lower part. The photo is `group-photos-07`, Jibril's clean, ungraded copy of the lobby group photo (it replaces the
+  over-sharpened `group-photos-01` everywhere), and the
+  straight-line mask that turned grey is replaced by an eased espresso wash (`.hero-y-photo::after`, ten stops, plus
+  soft pools behind the words on desktop), so the photo stays rich and melts into the brown. The group sits high
+  enough that the words land on dark. (A centred, framed product-page hero was tried and dropped.)
+  Titles: weight 500, tracking −0.022em, a quiet vertical sheen in the letters (espresso on cream, cream to champagne
+  on the dark), and an optional softer second half written `~like this~` in the copy (`.title-soft`, solid colour so
+  the sheen can't show through). The Ramadan start card is lit from within with a gold edge and a real shadow on the
+  espresso; the small cards are glass with a lit top edge. Sheikh Yahya Raaby now shows with the guest sheikhs
+  site-wide. Private & family uses the Madinah umbrellas (slot `family-madinah`), not the Ka‘bah, until Rawdah sends a
+  family photo.
+
+- **Page review (30 Nov 2026, Jibril: "do the point 4").** Trips: Ramadan first, the ground-only price under "From".
+  Hajj: "Our Hajj 2027 group" removed (the top and the steps say each line); "The days of Hajj" in two columns on
+  desktop; the form section lines up with the page. Groups: the five offers sit three then two, with no hole. Private:
+  "After you send it" moved beside the form; questions under it. About: the guest sheikhs (Sheikh Yahya, Ustadh
+  Abdulrahman) beside the founders; "Get in touch" leads with Ramadan 2027. Every form's submit button is the gilt
+  button. Emails are espresso and gold (header band `#1b1410` with a gold rule, links `#80613a`).
 
 ## 8. Photography
 

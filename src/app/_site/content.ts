@@ -110,6 +110,7 @@ export const tripLinks = [
 ];
 
 export const nav = [
+  { label: "Home", href: "/" },
   { label: "Hajj 2027", href: routes.hajj },
   { label: "Umrah trips", href: routes.trips, children: tripLinks.slice(1) },
   { label: "Private & family", href: routes.private },
@@ -144,9 +145,12 @@ export const hero = {
     ramadanReveal ? v("Ramadan Umrah 2027: 27 Feb – 13 Mar", "confirmed") : v("Ramadan 1448 with GGC: coming soon", "confirmed"), // GGC × Rawdah
     v("Hajj booked through Nusuk", "confirmed"), // LIVE
   ],
+  /** The hero photograph, shown whole at its own shape (Jibril, 29 Nov 2026: the old one was "very bad quality" and
+      the fade looked "like a power point"; his clean, ungraded copy of the lobby group photo replaces the over-sharpened one everywhere, 29 Nov 2026). */
+  photo: { src: "/images/group-photos/group-photos-07.jpg", width: 2400, height: 1600, alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah." },
   /** The hero's layered photographs: a tall main photo, one overlapping it, one behind. */
   mosaic: [
-    { src: "/images/group-photos/group-photos-01.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
+    { src: "/images/group-photos/group-photos-07.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
     { src: "/images/group-photos/group-photos-05.jpg", alt: "A Rawdah group on the roof of Masjid an-Nabawi at golden hour, a minaret behind them.", position: "object-[50%_58%]" },
     { src: "/images/group-photos/group-photos-02.jpg", alt: "The group together on the hill at Uhud, mountains behind them.", position: "object-[50%_70%]" },
     { src: "/images/friends/friends-09.jpg", alt: "Two travellers in ihram at night in Makkah, the clock tower lit green behind them.", position: "object-[50%_40%]" },
@@ -154,11 +158,14 @@ export const hero = {
 };
 
 /** "Where would you like to start?" — one way in for each kind of traveller. */
+/** Where would you like to start? Ramadan 2027 first, shown with the poster's art, not a group photo (Jibril, 29 Nov
+ * 2026: "Ramadan as the first thing… it should be of the poster art… then Hajj"). The home page's Starts() shows the
+ * first as a wide card that leads to the Ramadan page, and the rest as small cards. */
 export const starts = [
+  { title: ramadanReveal ? "Ramadan 2027" : "Ramadan 1448", text: "The last ten nights in Makkah, then Eid in the blessed lands.", href: routes.nextUmrah, tag: ramadanReveal ? v("27 Feb – 13 Mar 2027", "confirmed") : v("Coming soon", "confirmed"), photo: { src: "/images/brand/ramadan-1448-art-cut.png", position: "object-contain" }, art: { src: "/images/brand/ramadan-1448-art-cut.png", width: 830, height: 622 } },
   { title: "Hajj 2027", text: "Register your interest now. Packages open on Nusuk.", href: routes.hajj, tag: v("Open now", "confirmed"), photo: { src: slot("hajj-arafah"), position: "object-[45%_40%]" } },
-  { title: "Group Umrah", text: ramadanReveal ? "Ramadan 2027: Makkah, then Madinah." : "Ramadan 1448, with GGC.", href: routes.nextUmrah, tag: ramadanReveal ? v("27 Feb – 13 Mar", "confirmed") : v("Coming soon", "confirmed"), photo: { src: "/images/group-photos/group-photos-04.jpg", position: "object-[50%_75%]" } },
-  { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "draft"), photo: { src: slot("family-haram"), position: "object-[50%_50%]" } },
-  { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "draft"), photo: { src: "/images/teaching/teaching-01.jpg", position: "object-[50%_30%]" } },
+  { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "confirmed"), photo: { src: slot("family-madinah"), position: "object-[50%_45%]" } }, // not the Ka‘bah (Jibril, 29 Nov 2026) until Rawdah sends a family photo
+  { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "confirmed"), photo: { src: "/images/teaching/teaching-01.jpg", position: "object-[50%_30%]" } },
 ];
 
 /** The Hajj band: the headline, and the five steps from registering to Hajj. (The talbiyah was removed, Jibril, 1 Nov 2026.) */
@@ -212,7 +219,7 @@ export const lastTrip = {
 
 /** V1's "Why Choose Rawdah", in its own words where it had them. */
 export const whyRawdah = {
-  headline: "Why choose Rawdah",
+  headline: "Why choose Rawdah. ~Teachers with every group.~",
   photo: { src: "/images/vest-back/vest-back-02.jpg", alt: "The back of a Rawdah Tours fleece, the logo among the date palms.", caption: "The Rawdah team, August 2026" },
   reasons: [
     { title: "Daily talks and reminders", text: "Certified ustadhs are with the group from the first day to the last, with a reminder each day and someone to ask.", status: "evidenced" as Status }, // V1
@@ -315,7 +322,7 @@ export const journeyStay = {
       text: "A five-star hotel in the Jabal Omar development beside Masjid al-Haram, with breakfast each day.",
       status: "evidenced" as Status,
       photos: [
-        { src: "/images/group-photos/group-photos-01.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar.", position: "object-[50%_55%]", caption: "Our group in the lobby, August 2026" },
+        { src: "/images/group-photos/group-photos-07.jpg", alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar.", position: "object-[50%_55%]", caption: "Our group in the lobby, August 2026" },
         { slot: "A room" },
         { slot: "The view" },
         { slot: "Breakfast" },
@@ -422,7 +429,7 @@ export const paying = {
     { when: "On booking", what: "A deposit", note: "Non-refundable, by bank transfer.", status: "confirmed" as Status },
     { when: "Then", what: "Set payments", note: "On dates we give you when you book.", status: "confirmed" as Status },
     { when: "Before you fly", what: "Paid in full", note: "Everything settled before departure.", status: "confirmed" as Status },
-    { when: "Departure", what: "Fly together", note: "The Rawdah Tours team meets the group.", status: "draft" as Status },
+    { when: "Departure", what: "Fly together", note: "The Rawdah Tours team meets the group.", status: "confirmed" as Status }, // Jibril, 29 Nov 2026
   ],
   sharing: v("Travelling alone? You share a room with travellers of the same gender.", "confirmed"),
 };
@@ -466,14 +473,14 @@ export const teachers = [
     photo: { src: "/images/portraits/issa-uthman.jpg", alt: "Ustadh Issa Uthman", position: "object-[40%_25%]", width: 1719, height: 1679 },
   },
   {
-    /** The special guest sheikh on Ramadan Umrah 2027 (Jibril and the GGC × Rawdah poster, 19 Nov 2026). Shown on that
-        trip only (tripOnly), not in the site-wide team. Spelt as on the poster. */
-    tripOnly: true,
+    /** The special guest sheikh on Ramadan Umrah 2027 (Jibril and the GGC × Rawdah poster, 19 Nov 2026). With the guest
+        sheikhs site-wide, beside Ustadh Abdulrahman Hassan (Jibril, 29 Nov 2026: "we should have yahya rabi in there and
+        also in guest sheikhs"). Spelt as on the poster; the bio is the Ramadan page's confirmed one. */
     name: "Sheikh Yahya Raaby",
     role: "Special guest sheikh, Ramadan Umrah 2027",
-    does: "Special guest sheikh",
+    does: "Special guest sheikh · Ramadan 2027",
     guest: true,
-    bio: v("Our special guest sheikh for Ramadan 1448.", "confirmed"),
+    bio: v("A Qur’an reciter known for his calm, moving recitation. Sheikh Yahya teaches Arabic and the Islamic sciences at Badr Academy, and gives lectures and Friday khutbahs across the UK and abroad.", "confirmed"),
     photo: { src: "/images/portraits/yahya-raaby.jpg", alt: "Sheikh Yahya Raaby", position: "object-[50%_30%]" },
   },
   {
@@ -482,7 +489,10 @@ export const teachers = [
     role: "Guest sheikh, Path of Purity II",
     does: "Guest sheikh",
     guest: true,
-    bio: v("Joined our August 2026 group as a guest sheikh, teaching in Madinah and Makkah.", "draft"),
+    /** From his academy's site (rahmaniyyah.com: weekly live teaching, foundational books, Arabic, the classical
+        sciences) and AMAU Academy's "The Life & Journey of Ustadh Abdulrahman Hassan" (raised in the UK, studied in
+        Somalia and Egypt). Jibril asked for it, 30 Nov 2026. */
+    bio: v("Raised in the UK, Ustadh Abdulrahman travelled to Somalia and Egypt to seek knowledge. He teaches at his academy, Al-Madrasatu Ar-Raḥmāniyyah, taking students through the foundational texts, Arabic and the classical Islamic sciences.", "confirmed"),
     photo: { src: "/images/portraits/abdulrahman-hassan.jpg", alt: "Ustadh Abdulrahman Hassan", position: "object-[40%_30%]" },
   },
 ];
@@ -520,10 +530,10 @@ export const trust = {
 };
 
 export const people = {
-  headline: "The people who will walk with you", // V1
+  headline: "The people who will walk with you. ~Certified ustadhs and the Rawdah team.~", // V1; tail from the hero copy
   text: "Rawdah Tours was founded by Brother Ayuub and Ustadh Issa. Every trip is guided by certified ustadhs and looked after by the Rawdah Tours team.",
-  /** The team behind them, in one line (DRAFT: Rawdah to confirm who travels besides the teachers). */
-  team: v("Behind them, the Rawdah team: from your first message to the airport, and on the ground in Madinah and Makkah.", "draft"),
+  /** The team behind them, in one line (confirmed by Jibril, 30 Nov 2026). */
+  team: v("Behind them, the Rawdah team: from your first message to the airport, and on the ground in Madinah and Makkah.", "confirmed"),
 };
 
 /** Groups band on the home page. */
@@ -923,7 +933,7 @@ export const ramadanFull: Journey = {
       label: "The journey",
       title: "Fourteen nights, *the last ten in Makkah*",
       photo: {
-        src: "/images/group-photos/group-photos-01.jpg",
+        src: "/images/group-photos/group-photos-07.jpg",
         width: 2400,
         height: 1600,
         alt: "The Path of Purity II group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.",
@@ -1403,10 +1413,12 @@ export const privatePage = {
   points: [
     { title: "Any week you choose", text: "Any week of the year, school holidays included.", status: "confirmed" as Status },
     { title: "Hotels to suit you", text: "Any of the five-star hotels by the Haramain in Makkah and Madinah, or affordable, economical hotels.", status: "confirmed" as Status },
-    { title: "Your order, your pace", text: "Madinah or Makkah first, as many nights in each as you like.", status: "proposed" as Status },
+    { title: "Your order, your pace", text: "Madinah or Makkah first, as many nights in each as you like.", status: "confirmed" as Status }, // Jibril, 29 Nov 2026
     { title: "Visa and transport", text: "We process your visa and arrange your transport on the ground.", status: "confirmed" as Status },
   ],
-  photo: { src: slot("family-haram"), alt: "The Ka‘bah and the clock tower under a blue sky.", position: "object-[50%_50%]" },
+  /** Not the Ka‘bah (Jibril, 29 Nov 2026: "not of the kaaba like rn"): the umbrellas of Masjid an-Nabawi until Rawdah
+      sends a real family photo. */
+  photo: { src: slot("family-madinah"), alt: "Pilgrims walking beneath the umbrellas of Masjid an-Nabawi.", position: "object-[50%_45%]" },
 };
 
 /* ------------------------------------------------------------------------ */

@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 
 /** Every trip: what's open or coming, the last one as proof, and a way in for other dates. */
 export default function TripsPage() {
-  const upcoming = journeys.filter((j) => j.state !== "past");
+  // Ramadan first: the trip we are selling now (Jibril, 29 Nov 2026), then the rest in their order.
+  const upcoming = journeys.filter((j) => j.state !== "past").sort((a, b) => Number(b.slug === "ramadan-umrah-2027") - Number(a.slug === "ramadan-umrah-2027"));
   return (
     <>
       <Chapter tone="top">

@@ -276,36 +276,20 @@ export function WhereYouStay({ j }: { j: Journey }) {
         <Heading as="h3" className="text-[clamp(1.9rem,3vw,2.7rem)]">
           Getting there and between the cities
         </Heading>
-        <div className="mt-7 grid grid-cols-1 gap-3 lg:grid-cols-12 lg:gap-4">
-          <div className="grid gap-3 lg:col-span-4 lg:gap-4">
-            {journeyStay.travel.map((t) => {
-              const flights = t.title === "Flights" && j.flights;
-              return (
-                <div key={t.title} className="glass rounded-[1.5rem] p-5 sm:p-6">
-                  <p className="font-editorial text-[1.15rem] text-bronze italic">{t.title}</p>
-                  <p className="mt-1.5 text-[0.98rem] leading-[1.6]">
-                    {flights ? `${j.flights?.value?.replace(/\.$/, "")}, return.` : t.text}
-                    <Mark s={flights ? j.flights?.status : past ? t.status : "proposed"} />
-                  </p>
-                </div>
-              );
-            })}
-          </div>
-          <div className="glass grid grid-cols-1 gap-5 rounded-[1.5rem] p-3 sm:grid-cols-2 sm:p-4 lg:col-span-8">
-            <div className="grid grid-cols-2 gap-2 sm:col-span-1 sm:grid-cols-1">
-              {journeyStay.train.photos.map((p) => (
-                <StayFrame key={p.slot} photo={p} className="aspect-[4/3] sm:aspect-[16/10]" />
-              ))}
-            </div>
-            <div className="px-2 pb-2 sm:self-center sm:px-0 sm:pr-4">
-              <p className="font-editorial text-[1.15rem] text-bronze italic">Madinah to Makkah</p>
-              <p className="display mt-1 text-[1.9rem] leading-tight">
-                {journeyStay.train.title}
-                <Mark s={journeyStay.train.status} />
-              </p>
-              <p className="mt-2 text-[0.95rem] leading-[1.65] text-ink/72">{journeyStay.train.text}</p>
-            </div>
-          </div>
+        {/* The Haramain train panel is off the site for now (Jibril, 29 Nov 2026: "it doesn't need to be on the website"). */}
+        <div className="mt-7 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
+          {journeyStay.travel.map((t) => {
+            const flights = t.title === "Flights" && j.flights;
+            return (
+              <div key={t.title} className="glass rounded-[1.5rem] p-5 sm:p-6">
+                <p className="font-editorial text-[1.15rem] text-bronze italic">{t.title}</p>
+                <p className="mt-1.5 text-[0.98rem] leading-[1.6]">
+                  {flights ? `${j.flights?.value?.replace(/\.$/, "")}, return.` : t.text}
+                  <Mark s={flights ? j.flights?.status : past ? t.status : "proposed"} />
+                </p>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -404,20 +388,8 @@ export function HajjOnNusuk() {
         </div>
       </section>
 
-      <section className="mt-12 sm:mt-16">
-        <Heading className={h2}>{n.group.headline}</Heading>
-        <dl className="glass-phone mt-6 grid grid-cols-1 rounded-[1.25rem] px-4 py-1 sm:grid-cols-2 sm:gap-2.5 sm:p-0">
-          {n.group.items.map((g, i) => (
-            <div key={g.k} className={`glass-wide py-3.5 sm:rounded-[1.1rem] sm:p-4 ${i ? "border-t border-ink/8" : ""}`}>
-              <dt className="text-[0.875rem] text-ink/62">{g.k}</dt>
-              <dd className="mt-1 text-[0.98rem] leading-snug">
-                {g.v}
-                <Mark s={g.s} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {/* "Our Hajj 2027 group" is off the page: the top of the page and the steps already say each of its four lines
+          (30 Nov 2026 review). */}
     </>
   );
 }
@@ -1139,7 +1111,7 @@ function PackageGrid({ j, brief = false }: { j: Journey; brief?: boolean }) {
               <tr key={n} className="border-t border-ink/10">
                 <th scope="row" className="py-3 pr-2 text-left font-normal">
                   <span className="block font-medium">{name(n)}</span>
-                  <span className="block text-[0.875rem] text-ink/62">{n} sharing</span>
+                  <span className="block whitespace-nowrap text-[0.875rem] text-ink/62">{n} sharing</span>
                 </th>
                 {cols.map((f) => {
                   const r = at(f, n);

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
-import { about, brand, routes, say } from "@/app/_site/content";
+import { about, anchors, brand, routes, say } from "@/app/_site/content";
 import { Meaning, People } from "@/app/_site/home-sections";
 import { Mark } from "@/app/_site/marks";
 import { Actions, Chapter, Emblem, Heading, Label, PageLead, gutter } from "@/app/_site/shell";
-import { teamMembers } from "@/app/_site/trip-parts";
+import { guestMembers, teamMembers } from "@/app/_site/trip-parts";
 
 export const metadata: Metadata = {
   title: "About us",
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
       <Chapter tone="night">
         {/* Only Brother Ayuub and Ustadh Issa here for now (Jibril, 31 Oct 2026). */}
-        <People link={false} members={teamMembers} guests={[]} />
+        <People link={false} members={teamMembers} guests={guestMembers} />
       </Chapter>
 
       <Chapter tone="day">
@@ -82,8 +82,8 @@ export default function AboutPage() {
         <div className="grid grid-cols-1 gap-x-14 gap-y-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <Heading className="text-[clamp(2.2rem,3.8vw,3.4rem)]">Get in touch</Heading>
-            <p className="mt-4 max-w-[30rem] text-[1rem] leading-[1.65] text-ink/72">WhatsApp is the quickest way to reach us. Registration of interest is open for Hajj 2027, and the next Umrah is being planned.</p>
-            <Actions primary={{ label: "Register for Hajj 2027", href: `${routes.hajj}#register-interest` }} waText={say.general} tone="canvas" className="mt-7" />
+            <p className="mt-4 max-w-[30rem] text-[1rem] leading-[1.65] text-ink/72">WhatsApp is the quickest way to reach us. Booking is open for Ramadan Umrah 2027, and registration of interest for Hajj 2027.</p>
+            <Actions primary={{ label: "Book Ramadan 2027", href: `${routes.nextUmrah}#${anchors.join}` }} waText={say.general} tone="canvas" className="mt-7" />
             <dl className="glass-phone mt-8 grid grid-cols-1 rounded-[1.25rem] px-4 py-1 sm:grid-cols-2 sm:gap-3 sm:p-0">
               {[
                 ["Phone and WhatsApp", <a key="p" href={brand.phone.href} className="underline decoration-ink/25 underline-offset-4">{brand.phone.display}</a>],

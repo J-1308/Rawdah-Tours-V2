@@ -54,12 +54,19 @@ const posterH2 = "text-[clamp(1.9rem,4vw,3rem)] [--track:0.06em]";
 function Itinerary({ j }: { j: Journey }) {
   if (!j.itinerary) return null;
   return (
-    <section className={j.kind === "umrah" ? "mt-12 sm:mt-16" : ""}>
+    // Hajj: the heading and its note on the left, the days on the right, so the dark chapter doesn't sit half empty on
+    // wide screens (30 Nov 2026 review).
+    <section className={j.kind === "umrah" ? "mt-12 sm:mt-16" : "lg:grid lg:grid-cols-12 lg:gap-x-14"}>
+      <div className={j.kind === "hajj" ? "lg:sticky lg:top-28 lg:col-span-5 lg:self-start" : ""}>
       <Heading className={h2}>
         {j.kind === "hajj" ? "The days of Hajj" : "How the trip runs"}
         <Mark s={j.itinerary.status} />
       </Heading>
-      <ol className="mt-8">
+      {j.kind === "hajj" ? (
+        <p className="mt-4 max-w-[30rem] text-[0.98rem] leading-[1.65] text-ink/70">The rites in outline. Your guide teaches each one in detail before you perform it, and each package’s timings are set out on Nusuk.</p>
+      ) : null}
+      </div>
+      <ol className={j.kind === "hajj" ? "mt-8 lg:col-span-7 lg:mt-1" : "mt-8"}>
         {j.itinerary.value.map((d, i, all) => (
           <li key={d.day + d.title} className="grid grid-cols-[1.5rem_1fr] gap-x-4">
             <span aria-hidden className="flex flex-col items-center">
@@ -74,9 +81,6 @@ function Itinerary({ j }: { j: Journey }) {
           </li>
         ))}
       </ol>
-      {j.kind === "hajj" ? (
-        <p className="max-w-[38rem] text-[0.88rem] text-ink/68">The rites in outline. Your guide teaches each one in detail before you perform it, and each package’s timings are set out on Nusuk.</p>
-      ) : null}
     </section>
   );
 }
@@ -400,7 +404,7 @@ export function TripView({ j }: { j: Journey }) {
             <p className="mt-4 max-w-[36rem] text-[1rem] leading-[1.65] text-ink/72">From your first question in the UK to the last tawaf, the same people with you the whole way.</p>
             <TeamList members={members} cols="lg:grid-cols-3" className="mt-10" />
             {j.itinerary ? (
-              <div className="mt-16 max-w-[48rem] sm:mt-20">
+              <div className="mt-16 max-w-[48rem] sm:mt-20 lg:max-w-none">
                 <Itinerary j={j} />
               </div>
             ) : null}
@@ -508,7 +512,7 @@ export function TripView({ j }: { j: Journey }) {
           </div>
         </div>
 
-        <section id={anchors.form} className={`wash-linen scroll-mt-28 ${j.posterType ? "trip-anchor" : ""} py-[clamp(3.75rem,10vw,9rem)] ${gutter}`}>
+        <section id={anchors.form} className={`wash-linen scroll-mt-28 ${j.posterType ? "trip-anchor py-[clamp(3.75rem,10vw,9rem)]" : "pt-[clamp(1.5rem,4vw,3rem)] pb-[clamp(3.75rem,10vw,9rem)]"} ${gutter}`}>
           <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-12">
             <div className="lg:col-span-4">
               {/* Poster lettering on the title and this closing heading only; section headings stay in the serif (Jibril, 18 Nov 2026). */}

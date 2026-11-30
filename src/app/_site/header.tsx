@@ -3,8 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
-import { brand, hajjRegister, nav, tripLinks } from "@/app/_site/content";
+import { anchors, brand, hajjRegister, nav, ramadanReveal, routes, tripLinks } from "@/app/_site/content";
+
+/** The header's main button with the full site: Ramadan 2027 first while it's open (Jibril, 29 Nov 2026), else Hajj. */
+const mainCta = ramadanReveal ? { label: "Book Ramadan 2027", href: `${routes.nextUmrah}#${anchors.join}` } : { label: "Register interest", href: hajjRegister };
 import { HeaderLinks } from "@/app/_site/header-links";
 import { Emblem, Logo } from "@/app/_site/shell";
 import { Chevron, pageWa, WaGlyph } from "@/app/_site/whatsapp";
@@ -133,8 +137,8 @@ export function SiteHeader() {
 
         {/* Right: the main button on desktop, WhatsApp on phones */}
         <div className="flex items-center justify-end gap-[clamp(1.1rem,2vw,2rem)]">
-          <Link href={hajjRegister} className="btn-ink hidden h-11 items-center rounded-[0.85rem] px-5 text-[0.88rem] font-medium lg:inline-flex">
-            Register interest
+          <Link href={mainCta.href} className="btn-ink hidden h-11 items-center rounded-[0.85rem] px-5 text-[0.88rem] font-medium whitespace-nowrap lg:inline-flex">
+            {mainCta.label}
           </Link>
           <a href={pageWa(pathname)} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us" className="-mr-1 grid size-11 place-items-center rounded-full bg-(--raise) text-wa shadow-[0_6px_18px_-10px_rgb(58_43_36/0.4)] lg:hidden">
             <WaGlyph className="size-5" />
@@ -142,8 +146,10 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {open ? (
-        <div className="wash-hero fixed inset-0 z-[70] overflow-y-auto pb-16 text-ink lg:hidden">
+      {/* The sheet renders on <body>: the header's frosted glass (backdrop-filter) would otherwise trap a fixed child
+          inside the header's own box, and the menu never showed (29 Nov 2026). It keeps the top's colours via top-zone. */}
+      {open && typeof document !== "undefined" ? createPortal(
+        <div className="top-zone wash-hero menu-sheet fixed inset-0 z-[100] overflow-y-auto bg-canvas pb-16 text-ink lg:hidden">
           <Emblem className="pointer-events-none absolute right-[-18%] bottom-[-4%] h-[70%] watermark" />
           <div className={`relative grid h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center ${pad}`}>
             <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="-ml-2 grid size-11 place-items-center rounded-full">
@@ -158,7 +164,7 @@ export function SiteHeader() {
           </div>
           <div className={`relative pt-4 ${pad}`}>
             <ul>
-              {[tripLinks[0], tripLinks[1], ...nav.slice(2), tripLinks[2], tripLinks[3]].map((item) => (
+              {[nav[0], tripLinks[1], tripLinks[0], ...nav.slice(3), tripLinks[2]].map((item) => (
                 <li key={item.href} className="border-b border-ink/8">
                   <Link href={item.href} onClick={() => setOpen(false)} className="group flex items-center justify-between gap-4 py-3.5">
                     <span>
@@ -171,8 +177,8 @@ export function SiteHeader() {
               ))}
             </ul>
             <div className="mt-9 grid grid-cols-1 gap-2.5">
-              <Link href={hajjRegister} onClick={() => setOpen(false)} className="btn-ink flex h-[3.25rem] items-center justify-center gap-2 rounded-[0.95rem] text-[0.95rem] font-medium">
-                Register for Hajj 2027 <Chevron className="size-3 opacity-70" />
+              <Link href={mainCta.href} onClick={() => setOpen(false)} className="btn-ink flex h-[3.25rem] items-center justify-center gap-2 rounded-[0.95rem] text-[0.95rem] font-medium">
+                {mainCta.label} <Chevron className="size-3 opacity-70" />
               </Link>
               <a href={pageWa(pathname)} target="_blank" rel="noopener noreferrer" className="flex h-[3.25rem] items-center justify-center gap-2.5 rounded-[0.95rem] border border-ink/15 bg-(--raise) text-[0.95rem] font-medium">
                 <WaGlyph className="size-5 text-wa" /> WhatsApp us
@@ -184,7 +190,7 @@ export function SiteHeader() {
             </div>
           </div>
         </div>
-      ) : null}
+      , document.body) : null}
     </header>
   );
 }

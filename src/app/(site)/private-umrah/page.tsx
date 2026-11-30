@@ -52,6 +52,8 @@ export default function PrivatePage() {
         </ul>
       </section>
 
+      {/* The steps sit under the intro, beside the form, so the left column isn't empty and "After you send it" doesn't
+          repeat lower down (30 Nov 2026 review). Questions follow, across the page. */}
       <section id="planner" className={`scroll-mt-28 bg-canvas py-[clamp(3.75rem,8vw,7rem)] ${gutter}`}>
         <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
@@ -59,18 +61,8 @@ export default function PrivatePage() {
             <p className="mt-5 max-w-[24rem] text-[1rem] leading-[1.65] text-ink/72">
               Tell us a little about who’s travelling and what matters to you. The Rawdah Tours team comes back with real options and prices.
             </p>
-          </div>
-          <div className="glass rounded-[1.75rem] p-5 sm:p-8 lg:col-span-7 lg:col-start-6">
-            <StepForm path="private" />
-          </div>
-        </div>
-      </section>
-
-      <section className={`wash-linen py-[clamp(3.75rem,10vw,9rem)] ${gutter}`}>
-        <div className="grid grid-cols-1 gap-x-14 gap-y-10 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <Heading className="text-[clamp(2rem,3.2vw,2.8rem)]">After you send it</Heading>
-            <ol className="mt-6">
+            <p className="mt-9 font-editorial text-[1.2rem] text-bronze italic">After you send it</p>
+            <ol className="mt-3">
               {[
                 ["We read your plan", "And message you back on WhatsApp or email."],
                 ["We send real options", "Hotels, flights and a price for your dates."],
@@ -89,11 +81,17 @@ export default function PrivatePage() {
               ))}
             </ol>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
-            <Heading className="text-[clamp(2rem,3.2vw,2.8rem)]">Questions</Heading>
-            <div className="glass mt-6 rounded-[1.5rem] px-5 py-1">
-              <FaqList items={qs} />
-            </div>
+          <div className="glass rounded-[1.75rem] p-5 sm:p-8 lg:col-span-7 lg:col-start-6">
+            <StepForm path="private" />
+          </div>
+        </div>
+      </section>
+
+      <section className={`pb-[clamp(3.75rem,10vw,9rem)] ${gutter}`}>
+        <div className="max-w-[48rem]">
+          <Heading className="text-[clamp(2rem,3.2vw,2.8rem)]">Questions</Heading>
+          <div className="glass mt-6 rounded-[1.5rem] px-5 py-1">
+            <FaqList items={qs} />
           </div>
         </div>
       </section>

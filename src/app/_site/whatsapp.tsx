@@ -56,7 +56,9 @@ export function MobileBar() {
         ? { label: path.includes("path-of-purity") ? "Hear about the next" : path.startsWith(routes.nextUmrah) && ramadanReveal ? "Book your place" : "Register interest", href: `#${anchors.join}` }
         : ONE_PAGE
           ? { label: "Book Ramadan 2027", href: `${ONE_PAGE_HOME}#join` }
-          : { label: "Register interest", href: hajjRegister };
+          : ramadanReveal
+            ? { label: "Book Ramadan 2027", href: `${routes.nextUmrah}#${anchors.join}` } // the site's main trip (29 Nov 2026)
+            : { label: "Register interest", href: hajjRegister };
   return (
     <div data-placement="phone bar" className="top-zone fixed inset-x-0 bottom-0 z-50 px-2.5 pb-[calc(0.5rem+env(safe-area-inset-bottom))] lg:hidden motion-lift">
       <div className="grid grid-cols-[auto_1fr] gap-1.5 rounded-[1.15rem] border border-(--edge) bg-canvas p-1.5 shadow-[var(--shadow-float)] backdrop-blur-md">

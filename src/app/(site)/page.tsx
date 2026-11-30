@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { brand } from "@/app/_site/content";
-import { Closing, Covers, GroupsBand, HajjBand, Hero, LastTrip, People, Partners, PrivateBand, Questions, Reviews, Starts, Trips, WhyRawdah } from "@/app/_site/home-sections";
+import { Closing, GroupsBand, HajjBand, Hero, LastTrip, People, Partners, PrivateBand, Questions, Reviews, Starts, WhyRawdah } from "@/app/_site/home-sections";
 import { Chapter } from "@/app/_site/shell";
 
 export const metadata: Metadata = {
@@ -49,21 +49,17 @@ export default function Home() {
         <Hero />
         <Starts />
       </Chapter>
-      <Chapter tone="day">
-        <Trips />
-      </Chapter>
-      <Chapter tone="night">
-        <HajjBand />
-        <LastTrip />
-      </Chapter>
+      {/* Order (Jibril, 29 Nov 2026): the trips (now one section with "Where would you like to start?"), then why
+          Rawdah, the team and our last trip, then Hajj. */}
       <Chapter tone="day">
         <WhyRawdah />
-        <Covers />
       </Chapter>
       <Chapter tone="night">
         <People />
         {/* Travellers’ words come back when Rawdah has real quotes with permission (the V1 three were placeholders). */}
         {showReviews ? <Reviews /> : null}
+        <LastTrip />
+        <HajjBand />
       </Chapter>
       <Chapter tone="day">
         <GroupsBand />

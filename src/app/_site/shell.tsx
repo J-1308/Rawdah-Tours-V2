@@ -55,11 +55,20 @@ export function Label({ children, tone = "ink", className = "" }: { children: Re
  * key words in asterisks: "Ten nights in *Makkah*". They take Rawdah's gilt, in the Cormorant italic: never The Umrah
  * Company's upright bronze. `plain` strips the asterisks where a title is used as plain text.
  */
+/** Headline marks: *words* come out in gilt; ~words~ are the softer second half of a two-tone title (29 Nov 2026). */
 export function gild(text: ReactNode): ReactNode {
-  if (typeof text !== "string" || !text.includes("*")) return text;
-  return text.split(/\*([^*]+)\*/).map((part, i) => (i % 2 ? <em key={i} className="gild">{part}</em> : part));
+  if (typeof text !== "string" || !/[*~]/.test(text)) return text;
+  return text.split(/(\*[^*]+\*|~[^~]+~)/).map((part, i) =>
+    part.startsWith("*") && part.endsWith("*") && part.length > 2 ? (
+      <em key={i} className="gild">{part.slice(1, -1)}</em>
+    ) : part.startsWith("~") && part.endsWith("~") && part.length > 2 ? (
+      <span key={i} className="title-soft">{part.slice(1, -1)}</span>
+    ) : (
+      part
+    ),
+  );
 }
-export const plain = (text: string) => text.replace(/\*/g, "");
+export const plain = (text: string) => text.replace(/[*~]/g, "").replace(/\s+/g, " ").trim();
 
 /** A Cormorant headline. Words in asterisks come out in gilt. */
 export function Heading({ as: Tag = "h2", children, className = "", id }: { as?: "h1" | "h2" | "h3"; children: ReactNode; className?: string; id?: string }) {
@@ -93,7 +102,7 @@ export function TileLink({ href, children, tone = "ink", className = "", pad = "
 
 /** WhatsApp as a soft button with the glyph. */
 export function WaTile({ text, trip, label = "WhatsApp us", tone = "line-ink", className = "" }: { text: string; trip?: string; label?: string; tone?: "solid" | "line-ink" | "line-canvas"; className?: string }) {
-  const look = tone === "solid" ? "bg-wa text-white shadow-[0_14px_30px_-16px_rgb(31_168_85/0.7)] hover:brightness-95" : btnTone[tone];
+  const look = tone === "solid" ? "bg-wa text-white shadow-[0_14px_30px_-16px_rgb(138_106_60/0.6)] hover:brightness-95" : btnTone[tone];
   return (
     <a href={wa(text, trip)} target="_blank" rel="noopener noreferrer" className={`${btnBase} gap-3 px-6 ${look} ${className}`}>
       <WaGlyph className={`size-5 ${tone === "solid" ? "" : "text-wa"}`} />
@@ -338,7 +347,7 @@ export function ConfirmedPending({
   const list = (title: string, items: { title: string; text: string }[], settled: boolean) => (
     <div className="wash-linen rounded-[1.5rem] border border-ink/8 p-6">
       <p className="flex items-center gap-2.5 font-editorial text-[1.45rem]">
-        <span aria-hidden className={`size-2.5 rounded-full ${settled ? "bg-[#6f9a74]" : "border-[1.5px] border-gold"}`} />
+        <span aria-hidden className={`size-2.5 rounded-full ${settled ? "bg-[#c9a45c]" : "border-[1.5px] border-gold"}`} />
         {title}
       </p>
       <ul className="mt-3 sm:grid sm:grid-cols-2 sm:gap-x-8">

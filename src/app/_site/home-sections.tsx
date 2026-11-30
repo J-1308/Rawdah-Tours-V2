@@ -2,12 +2,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { Fragment, type CSSProperties } from "react";
 
-import { anchors, closing, covers, type Faq, faqs, faqTopics, gbp, groupsBand, hajjBand, hajjRegister, hero, journeys, lastTrip, meaning, partners, paying, people, privateBand, ramadanReveal, reviews, routes, say, starts, type Status, stay, whyRawdah } from "@/app/_site/content";
+import { anchors, closing, covers, type Faq, faqs, faqTopics, fromPrice, gbp, monthly, routeText, stateLabel, groupsBand, hajjBand, hajjRegister, hero, journeys, lastTrip, meaning, partners, paying, people, privateBand, ramadanReveal, reviews, routes, say, starts, type Status, stay, whyRawdah } from "@/app/_site/content";
 import { Mark } from "@/app/_site/marks";
 import { Actions, Emblem, gutter, Heading, Label, onInk, PartnerLogo, PhotoStack, Pic, Tick, TileLink, WaSquare, WaTile } from "@/app/_site/shell";
 
 export { Tick } from "@/app/_site/shell";
 import { fitFrame, slot } from "@/app/_site/slots";
+import { PosterLockup } from "@/app/_site/poster-type";
 import { TripRow } from "@/app/_site/trip-row";
 import { allMembers, guestMembers, TeamLine, TeamList, teamMembers, type Member } from "@/app/_site/trip-parts";
 import { Chevron } from "@/app/_site/whatsapp";
@@ -27,18 +28,19 @@ function Dot() {
 /* ------------------------------------------------------------------------ */
 
 export function Hero() {
-  const [a] = hero.mosaic;
+  const photo = hero.photo;
   return (
-    <section className="wash-hero relative isolate overflow-hidden">
-      {/* The photograph across the full width, dissolving into the ground; the words beneath it, the mark embossed behind them. */}
-      <div className="settle relative h-[min(17.5rem,64vw)] w-full sm:h-[min(30rem,70vw)] lg:h-[min(60svh,42vw)]">
-        <Image src={a.src} alt={a.alt} fill priority quality={85} sizes="100vw" className="night-photo object-cover object-[50%_68%] sm:object-[50%_55%] lg:object-[50%_50%]" />
+    <section className="hero-y wash-hero relative isolate overflow-hidden">
+      {/* The original hero, done better (Jibril, 29 Nov 2026: "more similar to what it was, just a better version"): the
+          photograph across the full width, sharp, with the words set into its lower part. No straight-line fade: an eased
+          espresso wash, so the photo stays rich and melts into the brown instead of turning grey. */}
+      <div className="hero-y-photo settle">
+        <Image src={photo.src} alt={photo.alt} fill priority quality={88} sizes="100vw" className="object-cover object-[50%_78%] lg:object-[50%_72%]" />
       </div>
-      <Emblem className="pointer-events-none absolute top-[18%] left-[-14%] -z-10 h-[90%] watermark lg:top-auto lg:bottom-[-22%] lg:left-[-5%] lg:h-[85%]" />
-      <div className={`relative grid grid-cols-1 lg:-mt-[clamp(5rem,7vw,7.5rem)] lg:grid-cols-12 lg:items-end lg:gap-x-12 ${gutter}`}>
-        <div className="-mt-8 sm:-mt-12 lg:col-span-7 lg:mt-0">
+      <div className={`hero-y-words relative grid grid-cols-1 lg:grid-cols-12 lg:items-end lg:gap-x-12 ${gutter}`}>
+        <div className="lg:col-span-7 lg:pb-[clamp(4rem,5.5vw,6rem)]">
           <Label className="hero-step">{hero.label}</Label>
-          <Heading as="h1" className="mt-4 text-[clamp(2.9rem,5.8vw,6rem)] text-ink sm:mt-5">
+          <Heading as="h1" className="hero-y-title mt-4 text-[clamp(2.9rem,5.1vw,5.4rem)] text-ink sm:mt-5">
             {/* Word by word on arrival (globals.css, "motion"). */}
             {hero.headline.split(" ").map((w, i) => (
               <Fragment key={i}>
@@ -50,14 +52,14 @@ export function Hero() {
           </Heading>
         </div>
         <div className="pb-[clamp(3.5rem,9vw,7rem)] lg:col-span-5 lg:pb-[clamp(4.5rem,6vw,6.5rem)]">
-          <p className="hero-step mt-5 max-w-[33rem] text-[1.02rem] leading-[1.7] text-ink/70 sm:mt-6 sm:text-[1.04rem] sm:leading-[1.75] lg:mt-0" style={{ "--d": "650ms" } as CSSProperties}>
+          <p className="hero-step mt-5 max-w-[33rem] text-[1.02rem] leading-[1.7] text-ink/78 sm:mt-6 sm:text-[1.04rem] sm:leading-[1.75] lg:mt-0" style={{ "--d": "650ms" } as CSSProperties}>
             {hero.text.value}
             <Mark s={hero.text.status} />
           </p>
           <div className="hero-step" style={{ "--d": "800ms" } as CSSProperties}>
-            <Actions primary={{ label: "Register for Hajj 2027", href: hajjRegister }} waText={say.general} className="mt-7 sm:mt-9 lg:mt-7" />
+            <Actions primary={{ label: ramadanReveal ? "See Ramadan 2027" : "Register for Hajj 2027", href: ramadanReveal ? routes.nextUmrah : hajjRegister }} waText={say.general} className="mt-7 sm:mt-9 lg:mt-7" />
           </div>
-          <ul style={{ "--d": "950ms" } as CSSProperties} className="hero-step mt-7 flex flex-wrap gap-x-7 gap-y-2 text-[0.875rem] text-ink/65 sm:mt-10 sm:gap-y-2.5 lg:mt-8">
+          <ul style={{ "--d": "950ms" } as CSSProperties} className="hero-step mt-7 flex flex-wrap gap-x-7 gap-y-2 text-[0.875rem] text-ink/70 sm:mt-10 sm:gap-y-2.5 lg:mt-8">
             {hero.facts.map((f) => (
               <li key={f.value} className="flex items-start gap-2.5">
                 <Dot />
@@ -75,56 +77,146 @@ export function Hero() {
 }
 
 /* ------------------------------------------------------------------------ */
-/* Where would you like to start? A card with a photograph for each.         */
+/* Where would you like to start? Ramadan 2027 first, as a wide card with the */
+/* poster's art that leads to the Ramadan page; then small cards: a picture,  */
+/* then the words (Jibril, 29 Nov 2026).                                      */
 /* ------------------------------------------------------------------------ */
 
 export function Starts() {
+  const [first, ...rest] = starts;
+  const ram = journeys.find((j) => j.slug === "ramadan-umrah-2027");
+  const rooms = ram?.rooms?.value ?? [];
+  const ground = rooms.filter((r) => /ground/i.test(r.type)).map((r) => r.price);
+  const from = ram ? fromPrice(ram) : undefined;
+  const fromGround = ground.length ? Math.min(...ground) : undefined;
+  const book = `${first.href}#${anchors.join}`;
+  const facts = ram
+    ? [
+        { k: "Dates", v: ram.dates.value, s: ram.dates.status },
+        { k: "Route", v: routeText(ram), s: ram.route.status },
+        { k: "Teachers", v: ram.teacher.value, s: ram.teacher.status },
+      ]
+    : [];
   return (
-    <section className={`pt-[clamp(2.25rem,6vw,5rem)] ${gutter}`}>
-      <Heading className="text-[clamp(2.2rem,3.6vw,3.4rem)]">Where would you like to start?</Heading>
-      {/* Phones: every way in at a glance, one row each, nothing hidden off the side. */}
-      <ul className="mt-6 grid gap-2.5 pb-8 sm:hidden">
-        {starts.map((s) => (
-          <li key={s.title}>
-            <Link href={s.href} className="glass group flex items-center gap-4 rounded-[1.4rem] p-2 pr-4 active:scale-[0.99]">
-              <span className="relative block aspect-[4/3] w-[5rem] shrink-0 overflow-hidden rounded-[1rem] bg-beige">
-                <Pic src={s.photo.src} alt="" sizes="5rem" className={`object-cover ${s.photo.position}`} />
+    // "Where would you like to start?" and "Our trips" in one (Jibril, 29 Nov 2026: the two "look a bit redundant"):
+    // Ramadan as the main card, made of the same dark glass as the three below, with the trip's facts and its price
+    // panel; then Hajj, Private and Groups.
+    <section id="trips" className={`scroll-mt-24 pt-[clamp(2.25rem,6vw,5rem)] pb-[clamp(3rem,7vw,6rem)] ${gutter}`}>
+      <div className="flex items-end justify-between gap-6">
+        <Heading className={h2}>Where would you like to start? ~Four ways to travel with us.~</Heading>
+        <Link href={routes.trips} className="group mb-2 hidden shrink-0 items-center gap-1.5 text-[0.92rem] font-medium text-gold sm:flex">
+          Every trip <Chevron className="size-3 transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </div>
+      <article className="sfx group mt-7 sm:mt-9">
+        {/* A small poster inside the dark card, the way the photos sit inside the cards below (Jibril, 29 Nov 2026: the art
+            on brown "is pretty bad… like the Ramadan page"): the poster's paper, its lettering, lamps and the artwork. */}
+        <Link href={first.href} className="sfx-poster" aria-label="Ramadan Umrah 2027">
+          <span aria-hidden className="sfx-lamps">
+            {[
+              { x: 6, len: 26 },
+              { x: 13, len: 150 },
+              { x: 87, len: 118 },
+              { x: 94, len: 40 },
+            ].map((l, i) => (
+              <span key={i} className="sfx-lamp" style={{ "--x": `${l.x}%`, "--len": `${l.len}px` } as CSSProperties}>
+                <span className="sfx-lamp-glow" />
+                <svg viewBox="0 0 38 72" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
+                  <circle cx="19" cy="3" r="2.6" />
+                  <path d="M11.5 17 Q19 4.5 26.5 17 Z" />
+                  <path d="M8.5 17 H29.5 L31.5 21.5 H6.5 Z" />
+                  <path d="M7.5 21.5 L10 50 H28 L30.5 21.5" />
+                  <path d="M14 27 Q19 20.5 24 27 V45 H14 Z" fill="#f3d68f" fillOpacity="0.55" stroke="none" />
+                  <path d="M10 50 H28 L24.5 57 H13.5 Z" />
+                  <path d="M19 57 V66" />
+                  <circle cx="19" cy="68.5" r="1.8" />
+                </svg>
               </span>
-              <span className="min-w-0 flex-1 py-1">
-                <span className="block text-[0.875rem] font-medium tracking-[0.02em] text-bronze">{s.tag.value}</span>
-                <span className="display mt-0.5 block text-[1.45rem] leading-[1.1]">{s.title}</span>
-                <span className="mt-1 block text-[0.875rem] leading-[1.4] text-ink/65">{s.text}</span>
-              </span>
-              <Chevron className="size-3 shrink-0 text-ink/45 transition-transform group-hover:translate-x-0.5" />
+            ))}
+          </span>
+          <span className="poster-lockup sfx-lockup">
+            <PosterLockup year="1448" word="Ramadan" line="Last 10 nights" />
+          </span>
+          {first.art ? <Image src={first.art.src} alt="" width={first.art.width} height={first.art.height} sizes="(min-width: 1024px) 30vw, 90vw" className="sfx-art" /> : null}
+        </Link>
+        <div className="sfx-words">
+          <span className="sfx-tag">
+            <span aria-hidden className="size-1.5 rounded-full bg-[#d4b072]" />
+            {ram ? (ram.stateText ?? stateLabel[ram.state]) : "Booking open"}
+            <span aria-hidden className="opacity-50">·</span> Our next trip
+          </span>
+          <h3 className="display sfx-title">
+            <Link href={first.href}>{ram?.name ?? "Ramadan Umrah 2027"}</Link>
+          </h3>
+          {ram?.tagline ? <p className="sfx-tagline">{ram.tagline}</p> : null}
+          <dl className="sfx-facts">
+            {facts.map((f) => (
+              <div key={f.k} className="contents">
+                <dt>{f.k}</dt>
+                <dd>
+                  {f.v}
+                  <Mark s={f.s} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="sfx-price">
+          {from ? (
+            <div>
+              <p className="sfx-from">From</p>
+              <p className="sfx-amounts">
+                <span>
+                  <strong>{gbp(from)}</strong> with flights
+                </span>
+                {fromGround ? (
+                  <span>
+                    <strong>{gbp(fromGround)}</strong> ground only
+                  </span>
+                ) : null}
+              </p>
+              {ram?.deposit ? (
+                <p className="sfx-deposit">
+                  {gbp(ram.deposit.value)} deposit
+                  {ram.months ? `, then ${ram.months.value} × ${gbp(monthly(from, ram.deposit.value, ram.months.value))}` : ""}
+                  <Mark s={ram.months?.status ?? ram.deposit.status} />
+                </p>
+              ) : null}
+            </div>
+          ) : null}
+          <div className="sfx-actions">
+            <Link href={book} className="btn-gilt group/b flex min-h-12 flex-1 items-center justify-center gap-2 rounded-[0.95rem] px-5 text-[0.95rem] font-medium">
+              Book your place <Chevron className="size-3 transition-transform group-hover/b:translate-x-0.5" />
             </Link>
-          </li>
-        ))}
-      </ul>
-      <ul className="no-scrollbar mt-8 hidden snap-x snap-mandatory gap-4 overflow-x-auto pb-8 sm:flex lg:mx-0! lg:grid lg:pb-[calc(var(--sheet)+2rem)] lg:grid-cols-4 lg:overflow-visible lg:px-0!" style={bleed}>
-        {starts.map((s) => (
-          <li key={s.title} className="w-[84%] shrink-0 snap-start sm:w-[46%] lg:w-auto">
-            <Link href={s.href} className="group block">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-beige shadow-[var(--shadow-lift)] lg:aspect-[5/4]">
-                <Pic src={s.photo.src} alt="" sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 84vw" className={`object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04] ${s.photo.position}`} />
-                <div aria-hidden className="absolute inset-0 bg-[linear-gradient(to_top,rgb(42_31_26/0.85)_0%,rgb(42_31_26/0.25)_45%,transparent_70%)]" />
-                <span className="absolute top-3 left-3 rounded-[0.7rem] bg-black/60 px-3 py-1 text-[0.875rem] font-medium text-cream [&_.site-mark]:border-sand/60 [&_.site-mark]:text-sand">
+            <Link href={first.href} className="sfx-more">
+              See the trip
+            </Link>
+          </div>
+        </div>
+      </article>
+      <ul className="start-list mt-4 sm:mt-5">
+        {rest.map((s) => (
+          <li key={s.title}>
+            <Link href={s.href} className="start-card group">
+              <span className="start-card-pic">
+                <Pic src={s.photo.src} alt="" sizes="(min-width: 640px) 30vw, 5.5rem" className={`object-cover transition-transform duration-[1.2s] group-hover:scale-[1.04] ${s.photo.position}`} />
+              </span>
+              <span className="start-card-words">
+                <span className="start-tag">
                   {s.tag.value}
                   <Mark s={s.tag.status} />
                 </span>
-                <div className="absolute inset-x-0 bottom-0 p-5 text-cream">
-                  <p className="display flex items-center justify-between gap-3 text-[1.95rem]">
-                    {s.title}
-                    <span aria-hidden className="grid size-9 shrink-0 place-items-center rounded-full bg-white/20 transition-colors group-hover:bg-white/30">
-                      <Chevron className="size-3" />
-                    </span>
-                  </p>
-                  <p className="mt-1 text-[0.88rem] leading-[1.5] text-cream/80">{s.text}</p>
-                </div>
-              </div>
+                <span className="display start-card-title">{s.title}</span>
+                <span className="start-card-text">{s.text}</span>
+              </span>
+              <Chevron className="start-card-go size-3 shrink-0 transition-transform group-hover:translate-x-0.5" />
             </Link>
           </li>
         ))}
       </ul>
+      <Link href={routes.trips} className="group mt-6 flex items-center gap-1.5 text-[0.92rem] font-medium text-gold sm:hidden">
+        Every trip <Chevron className="size-3 transition-transform group-hover:translate-x-0.5" />
+      </Link>
     </section>
   );
 }
@@ -137,7 +229,7 @@ export function Trips() {
   return (
     <section id="trips" className={`scroll-mt-24 pt-[clamp(2rem,6vw,5rem)] pb-[clamp(3.25rem,9vw,8rem)] ${gutter}`}>
       <div className="flex items-end justify-between gap-6">
-        <Heading className={h2}>Our trips</Heading>
+        <Heading className={h2}>Our trips. ~Guided from start to finish.~</Heading>
         <Link href={routes.trips} className="group mb-2 flex items-center gap-1.5 text-[0.92rem] font-medium text-bronze">
           Every trip <Chevron className="size-3 transition-transform group-hover:translate-x-0.5" />
         </Link>
@@ -145,6 +237,8 @@ export function Trips() {
       <div className="mt-9 grid gap-5">
         {journeys
           .filter((j) => j.state !== "past")
+          // Ramadan 2027 first, then Hajj (Jibril, 29 Nov 2026).
+          .sort((a, b) => Number(b.slug === "ramadan-umrah-2027") - Number(a.slug === "ramadan-umrah-2027"))
           .map((j) => (
             <TripRow key={j.slug} j={j} />
           ))}
@@ -504,7 +598,7 @@ export function GroupsBand() {
           <PhotoStack
             photos={[
               { src: groupsBand.photo.src, alt: groupsBand.photo.alt, position: groupsBand.photo.position },
-              { src: "/images/group-photos/group-photos-01.jpg", alt: "A Rawdah group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
+              { src: "/images/group-photos/group-photos-07.jpg", alt: "A Rawdah group with Ustadh Abdulrahman Hassan in the lobby of Address Jabal Omar, Makkah.", position: "object-[50%_55%]" },
             ]}
             className="rise mx-auto max-w-[32rem]"
           />

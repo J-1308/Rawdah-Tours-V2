@@ -106,7 +106,7 @@ is **not** identified on the site.
   40 days before departure. Prices live once, in `src/lib/trips.ts`.
 
 - **Where you'll stay** (Umrah trip pages, `journeyStay`): the two hotels from the last trip with walking times,
-  flights and the coach (EVIDENCED); the Haramain train is Suggested (not used on the last trip); ziyarah with
+  flights and the coach (EVIDENCED); the Haramain train is off the site (Jibril, 29 Nov 2026); ziyarah with
   Rawdah's own Quba and Uhud photos. Layout idea from The Sunnah Experience's hotel galleries; nothing copied.
 
 ## Copy
