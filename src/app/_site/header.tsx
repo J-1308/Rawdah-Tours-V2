@@ -12,7 +12,7 @@ const mainCta = ramadanReveal ? { label: "Book Ramadan 2027", href: `${routes.ne
 import { HeaderLinks } from "@/app/_site/header-links";
 import { Emblem, Logo } from "@/app/_site/shell";
 import { Chevron, pageWa, WaGlyph } from "@/app/_site/whatsapp";
-import { ONE_PAGE, ONE_PAGE_HOME } from "@/lib/site-mode";
+import { HOME_PATH, ONE_PAGE, ONE_PAGE_HOME } from "@/lib/site-mode";
 
 /**
  * The header: soft glass in the top zone (night with the beige-gold logo, or
@@ -124,13 +124,13 @@ export function SiteHeader() {
               <span className="absolute top-3 left-0 h-px w-3.5 bg-ink" />
             </span>
           </button>
-          <Link href="/" className="hidden text-ink lg:block" aria-label="Rawdah Tours, home">
+          <Link href={HOME_PATH} className="hidden text-ink lg:block" aria-label="Rawdah Tours, home">
             <Logo className="logo-gold h-[3.4rem]" />
           </Link>
         </div>
 
         {/* Centre: the logo on phones; the pages on desktop (header-links.tsx, 24 Nov 2026). */}
-        <Link href="/" className="text-ink lg:hidden" aria-label="Rawdah Tours, home">
+        <Link href={HOME_PATH} className="text-ink lg:hidden" aria-label="Rawdah Tours, home">
           <Logo className="logo-gold h-10" />
         </Link>
         <HeaderLinks className="hidden lg:block" />
@@ -157,7 +157,7 @@ export function SiteHeader() {
                 <path d="M2 2l8 8M10 2l-8 8" />
               </svg>
             </button>
-            <Link href="/" onClick={() => setOpen(false)} aria-label="Rawdah Tours, home">
+            <Link href={HOME_PATH} onClick={() => setOpen(false)} aria-label="Rawdah Tours, home">
               <Logo className="logo-gold h-10" />
             </Link>
             <span />

@@ -1,3 +1,4 @@
+import { HOME_PATH } from "@/lib/site-mode";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -37,7 +38,7 @@ export function ComingSoonTrip({ j }: { j: Journey }) {
       <Chapter tone="top">
         <section className={`wash-hero pt-[clamp(1.5rem,4vw,3rem)] pb-[clamp(3.5rem,8vw,6rem)] ${gutter}`}>
           <nav aria-label="Breadcrumb" className="text-[0.875rem] text-ink/62">
-            <Link href="/" className="hover:text-ink">
+            <Link href={HOME_PATH} className="hover:text-ink">
               Home
             </Link>
             <span className="mx-2 text-ink/30">/</span>

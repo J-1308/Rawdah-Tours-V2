@@ -3,7 +3,7 @@ import { join, relative } from 'node:path'
 
 import type { NextConfig } from 'next'
 
-import { ONE_PAGE, onePageRedirects } from './src/lib/site-mode'
+import { HOME_PATH, ONE_PAGE, ONE_PAGE_HOME, OPEN_ON_RAMADAN, onePageRedirects } from './src/lib/site-mode'
 
 /** Photos dropped into public/images/slots/, read once at build time (see src/app/_site/slots.ts). */
 const slotFiles = (() => {
@@ -51,12 +51,14 @@ const nextConfig = async (): Promise<NextConfig> => ({
     return [
       // One-page mode first (src/lib/site-mode.ts): only the Ramadan page is live.
       ...(ONE_PAGE ? onePageRedirects : []),
+      // The address opens on the Ramadan page; the home page is at HOME_PATH (src/lib/site-mode.ts).
+      ...(!ONE_PAGE && OPEN_ON_RAMADAN ? [{ source: '/', destination: ONE_PAGE_HOME, permanent: false }] : []),
       { source: '/hajj', destination: '/trips/hajj-2027', permanent: true },
       { source: '/umrah', destination: '/trips/ramadan-umrah-2027', permanent: false },
       { source: '/book', destination: '/trips/ramadan-umrah-2027', permanent: false },
       { source: '/book/:path*', destination: '/trips/ramadan-umrah-2027', permanent: false },
       // The last trip no longer has a page: it lives on the home page.
-      { source: '/trips/path-of-purity-ii', destination: '/#last-trip', permanent: false },
+      { source: '/trips/path-of-purity-ii', destination: `${HOME_PATH}#last-trip`, permanent: false },
       // The next trip's page before it had dates (shared in October 2026).
       { source: '/trips/next-umrah', destination: '/trips/ramadan-umrah-2027', permanent: false },
       { source: '/family-booking', destination: '/private-umrah', permanent: true },

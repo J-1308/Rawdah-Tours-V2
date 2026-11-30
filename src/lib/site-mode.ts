@@ -9,6 +9,12 @@ export const ONE_PAGE = false
 /** The one page. */
 export const ONE_PAGE_HOME = '/trips/ramadan-umrah-2027'
 
+/** The full site is open, but the address itself (www.rawdahtours.co.uk) opens on the Ramadan page for now (Jibril,
+    30 Nov 2026). The home page lives at HOME_PATH; Home, the logo and the nav link there. Set OPEN_ON_RAMADAN to false
+    and HOME_PATH to '/' to make the home page the front door again. Temporary (307), so nothing is cached for good. */
+export const OPEN_ON_RAMADAN = true
+export const HOME_PATH = OPEN_ON_RAMADAN ? '/home' : '/'
+
 /** Old addresses sent to the one page in one-page mode (next.config.ts). Never add /app-privacy, /app-terms or /support:
  * the Rawdah Tours app and App Store Connect link to them (HANDOFF.md). */
 export const onePageRedirects = [

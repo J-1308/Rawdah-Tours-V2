@@ -12,6 +12,9 @@ Last updated 23 November 2026.
    start?" and the trips in one section (Ramadan card with a small poster, facts and price panel); then why Rawdah, the
    team, our last trip, Hajj. Home is in the nav; the phone menu works (it renders on `<body>`). Every page reviewed at
    390 and 1440 (`docs/design-system.md`). The app pages (`/app-privacy`, `/app-terms`, `/support`) are untouched.
+   The address itself opens on the Ramadan page for now (Jibril, 30 Nov 2026): `/` redirects (307) to
+   `/trips/ramadan-umrah-2027`, and the home page lives at `/home` (`OPEN_ON_RAMADAN` and `HOME_PATH` in
+   `src/lib/site-mode.ts`). Home, the logo and the nav link to `/home`.
    **Next:** test each form on the live site with Jibril (Hajj, Groups, Private: sheet row, team email, thank-you
    email); Jibril wants to change some photos; payments are bank transfer for now (Revolut/Stripe later).
 3. **Bookings work end to end (tested 23 Nov 2026, RT-UK8WX4):** a booking request lands as a row on the Bookings tab

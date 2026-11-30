@@ -1,3 +1,4 @@
+import { HOME_PATH } from "@/lib/site-mode";
 import type { Metadata } from "next";
 import Image from "next/image";
 import type { CSSProperties } from "react";
@@ -182,7 +183,7 @@ export function TripView({ j }: { j: Journey }) {
       ) : (
       <Chapter tone="top">
       <PageLead
-        crumbs={[{ label: "Home", href: "/" }, { label: "Trips", href: routes.trips }, { label: j.name }]}
+        crumbs={[{ label: "Home", href: HOME_PATH }, { label: "Trips", href: routes.trips }, { label: j.name }]}
         title={j.posterType ? <PosterLockup year="1448" word="Ramadan" line="Last 10 nights" /> : j.name}
         backdrop={j.posterType ? <Mist /> : undefined}
         crumbsClassName={j.posterType ? "max-sm:hidden" : undefined}

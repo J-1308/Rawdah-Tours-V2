@@ -1,3 +1,4 @@
+import { HOME_PATH } from "@/lib/site-mode";
 import type { Metadata } from 'next'
 import { NoticePage } from '@/components/notice-page'
 import { ButtonLink, WhatsAppButton } from '@/components/ui'
@@ -21,7 +22,7 @@ export default function BookingConfirmedPage() {
       </p>
       <p>Next, we’ll send your payment schedule for the balance, along with preparation details and visa steps.</p>
       <div className="flex flex-col gap-3 pt-4 sm:flex-row">
-        <ButtonLink href="/">Back to the homepage</ButtonLink>
+        <ButtonLink href={HOME_PATH}>Back to the homepage</ButtonLink>
         <WhatsAppButton message={WHATSAPP_MESSAGES.booking} variant="outline" />
       </div>
     </NoticePage>
