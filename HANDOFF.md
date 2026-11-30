@@ -7,10 +7,13 @@ Last updated 23 November 2026.
 
 1. Read this file, then `CLAUDE.md` (rules), `docs/design-system.md`, `docs/lessons.md` and
    `docs/project/open-questions.md`.
-2. **State on 23 Nov 2026:** live on www.rawdahtours.co.uk in one-page mode (`src/lib/site-mode.ts`): only
-   `/trips/ramadan-umrah-2027`, the legal pages and the app pages (`/app-privacy`, `/app-terms`, `/support`, never
-   touched). Merged recently: #44 (liquid glass, device font, simpler hero with Sheikh Yahya), #45 (terms 4.5: visa
-   prices on the Saudi ETA), #47 (desktop hero stacked like the poster, ten lamps), #46 (bookings to the Google Sheet).
+2. **State on 30 Nov 2026:** the full site is live on www.rawdahtours.co.uk (`ONE_PAGE = false`), all in Rawdah's
+   espresso and gold (no green anywhere, emails included). Home: the lobby group photo hero; "Where would you like to
+   start?" and the trips in one section (Ramadan card with a small poster, facts and price panel); then why Rawdah, the
+   team, our last trip, Hajj. Home is in the nav; the phone menu works (it renders on `<body>`). Every page reviewed at
+   390 and 1440 (`docs/design-system.md`). The app pages (`/app-privacy`, `/app-terms`, `/support`) are untouched.
+   **Next:** test each form on the live site with Jibril (Hajj, Groups, Private: sheet row, team email, thank-you
+   email); Jibril wants to change some photos; payments are bank transfer for now (Revolut/Stripe later).
 3. **Bookings work end to end (tested 23 Nov 2026, RT-UK8WX4):** a booking request lands as a row on the Bookings tab
    of "Rawdah Tours bookings" (Jibril's Drive; `docs/signups-sheet.md`), the team email reaches rawdahtours@gmail.com
    and the traveller's email carries the bank details. The Apps Script is deployed from Jibril's account with
