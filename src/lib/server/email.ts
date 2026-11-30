@@ -23,17 +23,18 @@ function firstName(fullName: string) {
 
 // ── Layout ─────────────────────────────────────────────────────────────────────
 
-const C = { ground: '#FBF9F5', text: '#2E2020', muted: '#6B5E57', rule: '#E6DCCB', palm: '#2D4A3A', sand: '#F3EBDD' }
+// Rawdah's espresso and gold, the same as the site (30 Nov 2026: no green anywhere, emails included).
+const C = { ground: '#F4EFE4', card: '#FBF8F2', text: '#3A2B24', muted: '#76604F', rule: '#E3D6C1', link: '#80613A', gold: '#C6A978', espresso: '#1B1410', sand: '#EFE4D2' }
 
 function layout(title: string, body: string) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)}</title></head>
 <body style="margin:0;padding:0;background:${C.ground};">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.ground};padding:32px 16px;">
 <tr><td align="center">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:${C.text};font-size:15px;line-height:1.65;">
-<tr><td style="padding:0 0 24px;font-family:Georgia,'Times New Roman',serif;font-size:20px;letter-spacing:0.02em;">${SITE_NAME}</td></tr>
-<tr><td style="padding:28px 0;border-top:1px solid ${C.rule};">${body}</td></tr>
-<tr><td style="padding:20px 0 0;border-top:1px solid ${C.rule};font-size:13px;color:${C.muted};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;font-family:-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:${C.text};font-size:15px;line-height:1.65;background:${C.card};border-radius:14px;overflow:hidden;border:1px solid ${C.rule};">
+<tr><td style="padding:22px 28px;background:${C.espresso};border-bottom:2px solid ${C.gold};font-family:Georgia,'Times New Roman',serif;font-size:19px;letter-spacing:0.16em;text-transform:uppercase;color:${C.gold};">${SITE_NAME}</td></tr>
+<tr><td style="padding:28px 28px 12px;">${body}</td></tr>
+<tr><td style="padding:18px 28px 24px;border-top:1px solid ${C.rule};font-size:13px;color:${C.muted};">
 WhatsApp or call <a href="${CONTACT.phoneHref}" style="color:${C.text};">${CONTACT.phoneDisplay}</a> · <a href="mailto:${CONTACT.email}" style="color:${C.text};">${CONTACT.email}</a>
 </td></tr>
 </table></td></tr></table></body></html>`
@@ -104,7 +105,7 @@ export function sendEnquiryToOwner(d: EnquiryEmail) {
       ...(s ? ([['Came from', from], ['First page', s.landingPage]] as [string, string][]) : []),
     ]) +
     (d.message ? p(`<strong>Message</strong><br>${escapeHtml(d.message).replace(/\n/g, '<br>')}`) : '') +
-    (reply ? p(`<a href="${reply}" style="color:${C.palm};">Reply to ${escapeHtml(d.fullName.split(/\s+/)[0] ?? '')} on WhatsApp</a>`) : '')
+    (reply ? p(`<a href="${reply}" style="color:${C.link};">Reply to ${escapeHtml(d.fullName.split(/\s+/)[0] ?? '')} on WhatsApp</a>`) : '')
   return send(OWNER(), `Interest: ${d.journeyLabel} — ${d.fullName}`, layout('New interest', body), d.email)
 }
 
@@ -115,7 +116,7 @@ export function sendEnquiryAcknowledgement(d: EnquiryEmail) {
       `Thank you for registering your interest in <strong>${escapeHtml(d.journeyLabel)}</strong> with Rawdah Tours. Someone from the team will be in touch, in sha Allah.`,
     ) +
     p('Registering does not reserve a place or commit you to anything.') +
-    p(`If you'd like to talk sooner, message us on <a href="${whatsappLink()}" style="color:${C.palm};">WhatsApp</a>.`) +
+    p(`If you'd like to talk sooner, message us on <a href="${whatsappLink()}" style="color:${C.link};">WhatsApp</a>.`) +
     p('Rawdah Tours')
   return send(d.email, 'We’ve received your interest — Rawdah Tours', layout('Interest received', body))
 }
@@ -208,7 +209,7 @@ export function sendLeadToOwner(subject: string, intro: string, rows: Array<[str
   const body =
     p(escapeHtml(intro)) +
     table(rows) +
-    (reply ? p(`<a href="${reply}" style="color:${C.palm};">Reply on WhatsApp</a>`) : '')
+    (reply ? p(`<a href="${reply}" style="color:${C.link};">Reply on WhatsApp</a>`) : '')
   return send(OWNER(), subject, layout(subject, body), replyTo)
 }
 
@@ -217,7 +218,7 @@ export function sendLeadAcknowledgement(to: string, name: string, line: string) 
   const body =
     p('Assalamu alaykum ' + escapeHtml(name) + ',') +
     p(escapeHtml(line)) +
-    p(`If you'd like to talk sooner, message us on <a href="${whatsappLink()}" style="color:${C.palm};">WhatsApp</a>.`) +
+    p(`If you'd like to talk sooner, message us on <a href="${whatsappLink()}" style="color:${C.link};">WhatsApp</a>.`) +
     p('The Rawdah Tours team')
   return send(to, 'Thank you, we have your details', layout('Thank you', body))
 }

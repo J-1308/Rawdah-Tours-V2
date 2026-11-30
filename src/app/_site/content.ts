@@ -489,7 +489,10 @@ export const teachers = [
     role: "Guest sheikh, Path of Purity II",
     does: "Guest sheikh",
     guest: true,
-    bio: v("Joined our August 2026 group as a guest sheikh, teaching in Madinah and Makkah.", "draft"),
+    /** From his academy's site (rahmaniyyah.com: weekly live teaching, foundational books, Arabic, the classical
+        sciences) and AMAU Academy's "The Life & Journey of Ustadh Abdulrahman Hassan" (raised in the UK, studied in
+        Somalia and Egypt). Jibril asked for it, 30 Nov 2026. */
+    bio: v("Raised in the UK, Ustadh Abdulrahman travelled to Somalia and Egypt to seek knowledge. He teaches at his academy, Al-Madrasatu Ar-Raḥmāniyyah, taking students through the foundational texts, Arabic and the classical Islamic sciences.", "confirmed"),
     photo: { src: "/images/portraits/abdulrahman-hassan.jpg", alt: "Ustadh Abdulrahman Hassan", position: "object-[40%_30%]" },
   },
 ];
@@ -529,8 +532,8 @@ export const trust = {
 export const people = {
   headline: "The people who will walk with you. ~Certified ustadhs and the Rawdah team.~", // V1; tail from the hero copy
   text: "Rawdah Tours was founded by Brother Ayuub and Ustadh Issa. Every trip is guided by certified ustadhs and looked after by the Rawdah Tours team.",
-  /** The team behind them, in one line (DRAFT: Rawdah to confirm who travels besides the teachers). */
-  team: v("Behind them, the Rawdah team: from your first message to the airport, and on the ground in Madinah and Makkah.", "draft"),
+  /** The team behind them, in one line (confirmed by Jibril, 30 Nov 2026). */
+  team: v("Behind them, the Rawdah team: from your first message to the airport, and on the ground in Madinah and Makkah.", "confirmed"),
 };
 
 /** Groups band on the home page. */
