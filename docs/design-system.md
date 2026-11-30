@@ -260,6 +260,12 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   Abdulrahman) beside the founders; "Get in touch" leads with Ramadan 2027. Every form's submit button is the gilt
   button. Emails are espresso and gold (header band `#1b1410` with a gold rule, links `#80613a`).
 
+- **Premium buttons (30 Nov 2026, Jibril: "improve the font on the buttons… a bit more premium").** Every button's
+  lettering is the poster's Montserrat in small capitals (0.78rem, 600, tracking 0.15em; the header 0.72rem, the
+  phone bar 0.68rem so it stays on one line). The gilt is a finer satin champagne with a thin lighter rule inside the
+  dark edge, and a soft warm glow on hover. Photos the same day: Groups (card and page) show the whole group at Uhud;
+  the teaching photo moved to "Why choose Rawdah. Teachers with every group".
+
 ## 8. Photography
 
 Only Rawdah's own trip photos and portraits; true captions; never words over a face. More photos and video are

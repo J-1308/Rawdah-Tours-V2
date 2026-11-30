@@ -166,7 +166,7 @@ export const starts = [
   { title: ramadanReveal ? "Ramadan 2027" : "Ramadan 1448", text: "The last ten nights in Makkah, then Eid in the blessed lands.", href: routes.nextUmrah, tag: ramadanReveal ? v("27 Feb – 13 Mar 2027", "confirmed") : v("Coming soon", "confirmed"), photo: { src: "/images/brand/ramadan-1448-art-cut.png", position: "object-contain" }, art: { src: "/images/brand/ramadan-1448-art-cut.png", width: 830, height: 622 } },
   { title: "Hajj 2027", text: "Register your interest now. Packages open on Nusuk.", href: routes.hajj, tag: v("Open now", "confirmed"), photo: { src: slot("hajj-arafah"), position: "object-[45%_40%]" } },
   { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "confirmed"), photo: { src: slot("family-madinah"), position: "object-[50%_45%]" } }, // not the Ka‘bah (Jibril, 29 Nov 2026) until Rawdah sends a family photo
-  { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "confirmed"), photo: { src: "/images/teaching/teaching-01.jpg", position: "object-[50%_30%]" } },
+  { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "confirmed"), photo: { src: "/images/group-photos/group-photos-02.jpg", position: "object-[50%_55%]" } /* a whole Rawdah group (Jibril, 30 Nov 2026) */ },
 ];
 
 /** The Hajj band: the headline, and the five steps from registering to Hajj. (The talbiyah was removed, Jibril, 1 Nov 2026.) */
@@ -221,7 +221,8 @@ export const lastTrip = {
 /** V1's "Why Choose Rawdah", in its own words where it had them. */
 export const whyRawdah = {
   headline: "Why choose Rawdah. ~Teachers with every group.~",
-  photo: { src: "/images/vest-back/vest-back-02.jpg", alt: "The back of a Rawdah Tours fleece, the logo among the date palms.", caption: "The Rawdah team, August 2026" },
+  /** A teacher with the group: the line this section makes (Jibril, 30 Nov 2026, moved here from Groups). */
+  photo: { src: "/images/teaching/teaching-01.jpg", alt: "Ustadh Abdulrahman Hassan giving the group a reminder outdoors.", caption: "A reminder from Ustadh Abdulrahman Hassan, August 2026" },
   reasons: [
     { title: "Daily talks and reminders", text: "Certified ustadhs are with the group from the first day to the last, with a reminder each day and someone to ask.", status: "evidenced" as Status }, // V1
     { title: "A spiritually richer itinerary", text: "The seerah in Madinah first, then each rite of Umrah explained before you perform it in Makkah.", status: "evidenced" as Status }, // V1
@@ -1451,7 +1452,7 @@ export const groupsPage = {
     { q: "What size of group works?", a: "Any size. Hotels and transport are set around your numbers.", status: "confirmed" as Status },
     { q: "How early should we get in touch?", a: "At least two months before you’d like to travel.", status: "confirmed" as Status },
   ],
-  photo: { src: "/images/teaching/teaching-01.jpg", alt: "Ustadh Abdulrahman Hassan giving the group a reminder outdoors.", position: "object-[50%_30%]" },
+  photo: { src: "/images/group-photos/group-photos-02.jpg", alt: "A Rawdah group together on the hill at Uhud, mountains behind them.", position: "object-[50%_55%]" }, // Jibril, 30 Nov 2026
 };
 
 /* ------------------------------------------------------------------------ */
