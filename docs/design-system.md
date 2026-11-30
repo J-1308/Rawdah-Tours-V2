@@ -253,6 +253,13 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   site-wide. Private & family uses the Madinah umbrellas (slot `family-madinah`), not the Ka‘bah, until Rawdah sends a
   family photo.
 
+- **Page review (30 Nov 2026, Jibril: "do the point 4").** Trips: Ramadan first, the ground-only price under "From".
+  Hajj: "Our Hajj 2027 group" removed (the top and the steps say each line); "The days of Hajj" in two columns on
+  desktop; the form section lines up with the page. Groups: the five offers sit three then two, with no hole. Private:
+  "After you send it" moved beside the form; questions under it. About: the guest sheikhs (Sheikh Yahya, Ustadh
+  Abdulrahman) beside the founders; "Get in touch" leads with Ramadan 2027. Every form's submit button is the gilt
+  button. Emails are espresso and gold (header band `#1b1410` with a gold rule, links `#80613a`).
+
 ## 8. Photography
 
 Only Rawdah's own trip photos and portraits; true captions; never words over a face. More photos and video are

@@ -42,9 +42,10 @@ export default function GroupsPage() {
       <Chapter tone="day">
       <section className={`py-[clamp(3.25rem,9vw,8rem)] ${gutter}`}>
         <Heading className="text-[clamp(2.3rem,4.2vw,4rem)]">What your group gets</Heading>
-        <ul className="glass-phone mt-8 grid grid-cols-1 rounded-[1.5rem] px-5 py-1 sm:mt-10 sm:grid-cols-2 sm:gap-4 sm:p-0 lg:grid-cols-3">
-          {groupsPage.offers.map((g, i) => (
-            <li key={g.title} className={`glass-wide py-5 sm:rounded-[1.5rem] sm:p-6 ${i ? "border-t border-ink/8" : ""}`}>
+        {/* Five cards: three, then two wider, so the row has no hole (30 Nov 2026 review). */}
+        <ul className="glass-phone mt-8 grid grid-cols-1 rounded-[1.5rem] px-5 py-1 sm:mt-10 sm:grid-cols-2 sm:gap-4 sm:p-0 lg:grid-cols-6">
+          {groupsPage.offers.map((g, i, all) => (
+            <li key={g.title} className={`glass-wide py-5 sm:rounded-[1.5rem] sm:p-6 ${i ? "border-t border-ink/8" : ""} ${all.length === 5 ? (i < 3 ? "lg:col-span-2" : "lg:col-span-3") : "lg:col-span-2"} ${all.length % 2 && i === all.length - 1 ? "sm:max-lg:col-span-2" : ""}`}>
               <p className="display flex items-start gap-3 text-[1.45rem] leading-tight sm:block sm:text-[1.6rem]">
                 <Emblem className="mt-[0.2em] h-[0.85em] shrink-0 text-gold sm:mt-0 sm:mb-4 sm:h-5" />
                 <span>

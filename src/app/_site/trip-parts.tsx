@@ -388,20 +388,8 @@ export function HajjOnNusuk() {
         </div>
       </section>
 
-      <section className="mt-12 sm:mt-16">
-        <Heading className={h2}>{n.group.headline}</Heading>
-        <dl className="glass-phone mt-6 grid grid-cols-1 rounded-[1.25rem] px-4 py-1 sm:grid-cols-2 sm:gap-2.5 sm:p-0">
-          {n.group.items.map((g, i) => (
-            <div key={g.k} className={`glass-wide py-3.5 sm:rounded-[1.1rem] sm:p-4 ${i ? "border-t border-ink/8" : ""}`}>
-              <dt className="text-[0.875rem] text-ink/62">{g.k}</dt>
-              <dd className="mt-1 text-[0.98rem] leading-snug">
-                {g.v}
-                <Mark s={g.s} />
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {/* "Our Hajj 2027 group" is off the page: the top of the page and the steps already say each of its four lines
+          (30 Nov 2026 review). */}
     </>
   );
 }

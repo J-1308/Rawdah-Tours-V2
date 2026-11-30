@@ -79,6 +79,15 @@ export function TripRow({ j }: { j: Journey; tone?: "canvas" | "ink" }) {
               <span className="text-[0.875rem] text-ink/65">per person</span>
               <Mark s={j.rooms?.status} />
             </p>
+            {/* The ground-only price too, where a trip has one (as on the home page, 30 Nov 2026). */}
+            {(() => {
+              const g = (j.rooms?.value ?? []).filter((r) => /ground/i.test(r.type)).map((r) => r.price);
+              return g.length && j.state !== "past" ? (
+                <p className="mt-1 text-[0.875rem] text-ink/65">
+                  <span className="display mr-1.5 text-[1.45rem] leading-none text-ink">{gbp(Math.min(...g))}</span>ground only
+                </p>
+              ) : null;
+            })()}
             {j.deposit ? (
               <p className="mt-2 text-[0.875rem] text-ink/68">
                 {gbp(j.deposit.value)} deposit

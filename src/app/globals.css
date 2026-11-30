@@ -1493,7 +1493,8 @@ html.motion .hosts .rv.in .host-arch img { transform: none; }
   .skin-1448 .gc-photo { max-width: 30rem; }
   .skin-1448 .hosts { max-width: 52rem; }
   .skin-1448 #faq { max-width: 56rem; }
-  .skin-1448 #register-interest > div { max-width: 72rem; margin-inline: auto; }
+  /* Centred on the poster pages only; elsewhere the form lines up with the rest of the page (30 Nov 2026). */
+  .skin-1448 #register-interest.trip-anchor > div { max-width: 72rem; margin-inline: auto; }
   .skin-1448 .stay { padding-top: clamp(5rem, 8vw, 7rem); }
   .skin-1448 .stay-hotel { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
 }
@@ -1882,7 +1883,7 @@ html.motion .fb-item.rv.in .fb-text { opacity: 1; transform: none; }
    Three kinds, the same shape everywhere (0.95rem corners, 3.25rem tall, 500 weight; the header's a touch shorter):
    the main action in gilt (Book your place in the header, the hero, the phone bar, the booking panel, and the form's
    Next and Send); the second action as a stone outline (WhatsApp, with its green mark); anything lesser as a text link. */
-:root[data-skin="1448"] header .btn-ink, .skin-1448 [data-placement="phone bar"] .btn-ink, .skin-1448 #join .btn-ink, .skin-1448 #register-interest .btn-sand, .skin-1448 .btn-gilt {
+:root[data-skin="1448"] header .btn-ink, .skin-1448 [data-placement="phone bar"] .btn-ink, .skin-1448 #join .btn-ink, .skin-1448 #register-interest .btn-sand, .skin-1448 form .btn-sand[type="submit"], .skin-1448 .btn-gilt {
   position: relative; overflow: hidden; isolation: isolate;
   border-radius: 0.95rem; font-weight: 600; letter-spacing: 0.01em; color: #2c1b0e;
   /* Satin gold leaf (20 Nov 2026: "could it look better"): a warm light at the top, a deeper band low down, a fine
@@ -1898,14 +1899,14 @@ html.motion .fb-item.rv.in .fb-text { opacity: 1; transform: none; }
   transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), filter 0.25s;
 }
 /* A slow light crosses it when you hover or press; still with reduced motion. */
-:root[data-skin="1448"] header .btn-ink::after, .skin-1448 [data-placement="phone bar"] .btn-ink::after, .skin-1448 #join .btn-ink::after, .skin-1448 #register-interest .btn-sand::after, .skin-1448 .btn-gilt::after {
+:root[data-skin="1448"] header .btn-ink::after, .skin-1448 [data-placement="phone bar"] .btn-ink::after, .skin-1448 #join .btn-ink::after, .skin-1448 #register-interest .btn-sand::after, .skin-1448 form .btn-sand[type="submit"]::after, .skin-1448 .btn-gilt::after {
   content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -60%; width: 45%; pointer-events: none;
   background: linear-gradient(100deg, transparent 0%, rgb(255 252 236 / 0.55) 50%, transparent 100%); transform: skewX(-18deg); opacity: 0;
 }
-html.motion[data-skin="1448"] header .btn-ink:hover::after, html.motion .skin-1448 [data-placement="phone bar"] .btn-ink:hover::after, html.motion .skin-1448 #join .btn-ink:hover::after, html.motion .skin-1448 #register-interest .btn-sand:hover::after, html.motion .skin-1448 .btn-gilt:hover::after { opacity: 1; animation: gilt-sheen 0.9s var(--ease-out) both; }
+html.motion[data-skin="1448"] header .btn-ink:hover::after, html.motion .skin-1448 [data-placement="phone bar"] .btn-ink:hover::after, html.motion .skin-1448 #join .btn-ink:hover::after, html.motion .skin-1448 #register-interest .btn-sand:hover::after, html.motion .skin-1448 form .btn-sand[type="submit"]:hover::after, html.motion .skin-1448 .btn-gilt:hover::after { opacity: 1; animation: gilt-sheen 0.9s var(--ease-out) both; }
 @keyframes gilt-sheen { from { left: -60%; } to { left: 120%; } }
-:root[data-skin="1448"] header .btn-ink:hover, .skin-1448 [data-placement="phone bar"] .btn-ink:hover, .skin-1448 #join .btn-ink:hover, .skin-1448 #register-interest .btn-sand:hover, .skin-1448 .btn-gilt:hover { filter: none; transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgb(138 104 42 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.8), inset 0 -6px 12px -6px rgb(122 90 32 / 0.35), 0 16px 30px -14px rgb(110 82 28 / 0.75); }
-:root[data-skin="1448"] header .btn-ink:active, .skin-1448 [data-placement="phone bar"] .btn-ink:active, .skin-1448 #join .btn-ink:active, .skin-1448 #register-interest .btn-sand:active, .skin-1448 .btn-gilt:active { transform: translateY(1px); }
+:root[data-skin="1448"] header .btn-ink:hover, .skin-1448 [data-placement="phone bar"] .btn-ink:hover, .skin-1448 #join .btn-ink:hover, .skin-1448 #register-interest .btn-sand:hover, .skin-1448 form .btn-sand[type="submit"]:hover, .skin-1448 .btn-gilt:hover { filter: none; transform: translateY(-1px); box-shadow: inset 0 0 0 1px rgb(138 104 42 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.8), inset 0 -6px 12px -6px rgb(122 90 32 / 0.35), 0 16px 30px -14px rgb(110 82 28 / 0.75); }
+:root[data-skin="1448"] header .btn-ink:active, .skin-1448 [data-placement="phone bar"] .btn-ink:active, .skin-1448 #join .btn-ink:active, .skin-1448 #register-interest .btn-sand:active, .skin-1448 form .btn-sand[type="submit"]:active, .skin-1448 .btn-gilt:active { transform: translateY(1px); }
 .skin-1448 .wa-btn { color: var(--color-ink); background: rgb(255 255 255 / 0.5); border: 1px solid rgb(128 97 58 / 0.22); box-shadow: none; }
 .skin-1448 .wa-btn:hover { border-color: rgb(128 97 58 / 0.45); }
 .skin-1448 .wa-btn svg { color: var(--color-wa); }
