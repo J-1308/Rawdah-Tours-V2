@@ -248,7 +248,9 @@ script in `app/layout.tsx` sets before first paint unless the visitor prefers re
   enough that the words land on dark. (A centred, framed product-page hero was tried and dropped.)
   Titles: weight 500, tracking −0.022em, a quiet vertical sheen in the letters (espresso on cream, cream to champagne
   on the dark), and an optional softer second half written `~like this~` in the copy (`.title-soft`, solid colour so
-  the sheen can't show through). The Ramadan start card is lit from within with a gold edge and a real shadow on the
+  the sheen can't show through). Any text with the sheen (a gradient clipped to the letters) needs room below for the
+  tails of g, j, p and y, `padding-bottom: 0.22em; margin-bottom: -0.22em` (0.26em on the home title's words), or they
+  vanish (4 Dec 2026). The Ramadan start card is lit from within with a gold edge and a real shadow on the
   espresso; the small cards are glass with a lit top edge. Sheikh Yahya Raaby now shows with the guest sheikhs
   site-wide. Private & family uses the Madinah umbrellas (slot `family-madinah`), not the Ka‘bah, until Rawdah sends a
   family photo.

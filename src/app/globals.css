@@ -2154,6 +2154,11 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
   background-image: linear-gradient(180deg, #fbf3e4 0%, #ead8b6 58%, #cfb07a 118%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
+/* A clipped gradient paints only inside the title's own box, and the tight leading puts the tails of the last line's
+   g, j, p and y below it, so they vanished (4 Dec 2026: "your people." on Groups, "change you." on About, on phones).
+   Room for them below, given back with a negative margin so nothing under the title moves. */
+.skin-1448 h2.display:not(.poster-title),
+.skin-1448 .top-zone h1.display:not(.poster-title):not(:has(span)) { padding-bottom: 0.22em; margin-bottom: -0.22em; }
 .skin-1448 .top-zone h2.display:not(.poster-title), .skin-1448 .night h2.display:not(.poster-title),
 .skin-1448 h2.display.text-cream {
   background-image: linear-gradient(180deg, #fbf3e4 0%, #ead8b6 58%, #cfb07a 118%);
@@ -2194,6 +2199,10 @@ html.motion .stay-photo-img { animation: stay-in 0.7s var(--ease-out); }
 .skin-1448 .top-zone .hero-y-title .hero-word {
   background-image: linear-gradient(180deg, #fbf3e4 0%, #ead8b6 58%, #cfb07a 118%);
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  /* A clipped gradient paints only inside the word's own box, and the title's tight leading puts the tails of j, g, y
+     and p below it, so they vanished (Jibril, 4 Dec 2026: "the J in Hajj and Y is cut off"). Room for them below, given
+     back with a negative margin so the lines don't move. */
+  padding-bottom: 0.26em; margin-bottom: -0.26em;
 }
 
 /* The Ramadan card: lit from within, a gold edge, and a real shadow on the espresso. */
