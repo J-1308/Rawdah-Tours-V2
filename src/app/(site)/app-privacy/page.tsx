@@ -14,12 +14,13 @@ export const metadata: Metadata = {
  * The words are copied exactly from the app team's handoff (APP_POLICY_PAGES_HANDOFF.md, 20 Nov 2026): Apple checks them
  * against the app and the review notes, so change styling only, never the wording, unless the app team agrees. Keep this
  * path (/app-privacy) for good: App Store Connect and the app link to it, and Apple re-checks on every app update.
+ * 22 Dec 2026: the app team added the Ibadah leaderboard wording (four additions) and moved "Last updated" to that date.
  */
 export default function AppPrivacyPage() {
   return (
     <LegalPage
       eyebrow="Rawdah Tours app"
-      title="App privacy policy" updated="20 November 2026"
+      title="App privacy policy" updated="22 December 2026"
       intro={<p>This policy covers the Rawdah Tours app. It explains what the app collects, why, who helps us process it, how long we keep it, and your choices. Our <Link href="/privacy">website privacy policy</Link> covers enquiries made through this website.</p>}
     >
       <LegalSection title="Who we are">
@@ -36,12 +37,13 @@ export default function AppPrivacyPage() {
           <li><strong>Health and access needs (optional):</strong> dietary needs and accessibility needs, if you choose to share them so we can make arrangements. This is health information, so we use it only with your explicit consent and only for your trip.</li>
           <li><strong>Payments:</strong> your payment schedule, the payments you make and their receipts. Card payments are handled by Stripe; we never see or store your full card number. For bank transfers, we record the amount, date and reference you give us.</li>
           <li><strong>Messages and feedback:</strong> messages you post in trip groups or to Rawdah support, questions you ask a scholar, reports of messages, and any feedback you send after a trip.</li>
+          <li><strong>Ibadah leaderboard (optional):</strong> if you choose to join, which acts of worship you finish in the app (Quran pages, dhikr sets, Tawaf and Sa’i) and when, so we can work out your points. This shows your religious practice, so we use it only with your explicit consent and only for the leaderboard. If you don’t join, it never leaves your phone.</li>
         </ul>
         <p>The app does not collect your location, contacts or browsing history. It has no advertising, analytics or tracking tools, and we do not sell your information or use it to track you across other apps or websites.</p>
       </LegalSection>
 
       <LegalSection title="Our legal basis">
-        <p>We use your information to provide the trip you book with us (performance of a contract), to meet legal and accounting obligations, and for our legitimate interest in running safe, well-organised group travel. Optional health and access needs are used with your explicit consent, which you can withdraw at any time by contacting us.</p>
+        <p>We use your information to provide the trip you book with us (performance of a contract), to meet legal and accounting obligations, and for our legitimate interest in running safe, well-organised group travel. Optional health and access needs are used with your explicit consent, which you can withdraw at any time by contacting us. The Ibadah leaderboard also relies on your explicit consent, which you can withdraw at any time by leaving it in the app; that deletes your points straight away.</p>
       </LegalSection>
 
       <LegalSection title="Who can see your information">
@@ -50,6 +52,7 @@ export default function AppPrivacyPage() {
           <li>Payment records are visible only to you, the lead booker and Rawdah’s owners, administrators and finance staff.</li>
           <li>When Rawdah staff open a traveller’s health or access notes, the view is recorded in an audit log.</li>
           <li>Members of your trip group see your name and the messages you post there. They do not see your booking, payments or documents.</li>
+          <li>If you join the Ibadah leaderboard, other pilgrims who have joined, on your trip and on other Rawdah trips, see your first name and last initial (or only your initials, if you prefer), your points and your streak. People on your trip also see whether you have finished your Umrah in the app. They never see which acts you did.</li>
           <li>Scholars see only the questions assigned to them. They have no access to bookings, payments or documents.</li>
           <li>We share what is needed with the airlines, hotels, transport providers and Saudi authorities that make your journey possible, for example to apply for your visa.</li>
         </ul>
@@ -64,7 +67,7 @@ export default function AppPrivacyPage() {
       </LegalSection>
 
       <LegalSection title="Deleting your account">
-        <p>You can delete your account in the app at any time: <strong>Account → Privacy and your data → Delete my account</strong>. This removes your login, your passport files and other uploaded documents, health and access notes, emergency contacts, unsent applications, your messages in trip groups and your messages to the scholar. Deleting your account doesn’t cancel a booking: we keep the booking and payment records we must keep by law, and we may contact you about a booking that is still open. To cancel a booking, message us first.</p>
+        <p>You can delete your account in the app at any time: <strong>Account → Privacy and your data → Delete my account</strong>. This removes your login, your passport files and other uploaded documents, health and access notes, emergency contacts, unsent applications, your leaderboard points, your messages in trip groups and your messages to the scholar. Deleting your account doesn’t cancel a booking: we keep the booking and payment records we must keep by law, and we may contact you about a booking that is still open. To cancel a booking, message us first.</p>
       </LegalSection>
 
       <LegalSection title="Your rights">
