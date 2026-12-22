@@ -217,3 +217,6 @@ rename, redirect or gate them (not in `onePageRedirects`, not behind `SITE_PASSW
 keep them in any rebuild. They're in the footer under Policies and in the sitemap. The website's own `/privacy`,
 `/terms` and `/cookies` are separate and stay as they are.
 
+22 Dec 2026: the app team added the Ibadah leaderboard wording to `/app-privacy` (four additions, "Last updated"
+22 December 2026). The other two pages are unchanged.
+
