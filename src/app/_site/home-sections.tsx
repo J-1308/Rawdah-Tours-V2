@@ -365,7 +365,7 @@ export function WhyRawdah() {
           <PhotoStack
             flip
             photos={[
-              { src: whyRawdah.photo.src, alt: whyRawdah.photo.alt, position: "object-[50%_35%]" },
+              { src: whyRawdah.photo.src, alt: whyRawdah.photo.alt, position: "object-[50%_30%]" },
               { src: "/images/team/team-01.jpg", alt: "Brother Ayuub, co-founder of Rawdah Tours, in the garden at dusk.", position: "object-[30%_50%]" },
             ]}
             className="rise mx-auto max-w-[30rem]"
