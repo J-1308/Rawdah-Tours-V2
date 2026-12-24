@@ -38,3 +38,5 @@ and the frame becomes the photo. No code change needed.
 | `ramadan-quran` | Unsplash, Amirhadi Manavi Moghadam (Qur’an and tasbih on a rug): the Ramadan teaser | Unsplash licence |
 | `closeup-quran-tasbih` | Unsplash, Towfiqu Barbhuiya (tasbih on a Qur’an): home, What the trip cost includes | Unsplash licence |
 | `haramain-train.jpg` | Wikimedia Commons (file "قطار الحرمين الشريفين"), downloaded by Jibril 31 Oct 2026; not shown yet | Commons licence: needs a photo credit if used |
+
+| `family-kaaba.jpg` | Home, the Private & family card in "Where would you like to start"; the top of the Private & family page. A family at the Ka‘bah, used with their permission (Jibril, 30 Nov 2026). 736px: swap in the original when it arrives |

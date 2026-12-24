@@ -165,7 +165,7 @@ export const hero = {
 export const starts = [
   { title: ramadanReveal ? "Ramadan 2027" : "Ramadan 1448", text: "The last ten nights in Makkah, then Eid in the blessed lands.", href: routes.nextUmrah, tag: ramadanReveal ? v("27 Feb – 13 Mar 2027", "confirmed") : v("Coming soon", "confirmed"), photo: { src: "/images/brand/ramadan-1448-art-cut.png", position: "object-contain" }, art: { src: "/images/brand/ramadan-1448-art-cut.png", width: 830, height: 622 } },
   { title: "Hajj 2027", text: "Register your interest now. Packages open on Nusuk.", href: routes.hajj, tag: v("Open now", "confirmed"), photo: { src: slot("hajj-arafah"), position: "object-[45%_40%]" } },
-  { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "confirmed"), photo: { src: slot("family-madinah"), position: "object-[50%_45%]" } }, // not the Ka‘bah (Jibril, 29 Nov 2026) until Rawdah sends a family photo
+  { title: "Private & family", text: "Your own dates, planned with us.", href: routes.private, tag: v("Your dates", "confirmed"), photo: { src: "/images/slots/family-kaaba.jpg", position: "object-[50%_40%]" } }, // a family at the Ka‘bah, used with their permission (Jibril, 30 Nov 2026)
   { title: "Groups & organisations", text: "A trip for your organisation or community.", href: routes.groups, tag: v("On request", "confirmed"), photo: { src: "/images/teaching/teaching-01.jpg", position: "object-[50%_30%]" } },
 ];
 
@@ -1419,7 +1419,7 @@ export const privatePage = {
   ],
   /** Not the Ka‘bah (Jibril, 29 Nov 2026: "not of the kaaba like rn"): the umbrellas of Masjid an-Nabawi until Rawdah
       sends a real family photo. */
-  photo: { src: slot("family-madinah"), alt: "Pilgrims walking beneath the umbrellas of Masjid an-Nabawi.", position: "object-[50%_45%]" },
+  photo: { src: "/images/slots/family-kaaba.jpg", alt: "A son with his arms around his mother and his wife, facing the Ka‘bah at night.", position: "object-[50%_40%]" },
 };
 
 /* ------------------------------------------------------------------------ */
